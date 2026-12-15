@@ -1,34 +1,41 @@
 {
   "name": "simulateur-statut",
   "version": "0.1.0",
-  "type": "module",
   "description": "Micro, EURL ou SASU : simulateur pour freelances, en Web Component. Les règles viennent de paquets officiels aux versions épinglées.",
-  "author": "Charles-Meldhine Madi Mnemoi",
+  "homepage": "https://cmnemoi.com/simulateur",
   "license": "Apache-2.0",
-  "exports": "./dist/simulateur-statut.js",
+  "author": "Charles-Meldhine Madi Mnemoi",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cmnemoi/simulateur-statut.git"
+  },
   "files": [
     "dist"
   ],
+  "type": "module",
+  "exports": "./dist/simulateur-statut.js",
   "scripts": {
+    "check": "tsc --noEmit && oxlint --deny-warnings && oxfmt --check . && knip",
     "law": "node scripts/extract-law.mjs",
     "test": "node scripts/check-law.mjs && npm run test:unit",
     "test:unit": "DRIVERS=unit node --test --test-timeout=60000 \"test/**/*.test.{mjs,ts}\"",
     "test:e2e": "DRIVERS=e2e node --test --test-timeout=60000 --test-isolation=none \"test/scenarios/*.test.ts\"",
     "references": "node test/references/figer.ts",
-    "build": "npm run law && npm test && node scripts/build.mjs",
+    "build": "npm run law && npm run check && npm test && node scripts/build.mjs",
     "dev": "npm run build && python3 -m http.server 4330 --directory dist",
     "prepack": "npm run build"
   },
   "devDependencies": {
+    "@types/node": "26.6.11",
     "esbuild": "0.24.2",
     "jspdf": "4.2.1",
+    "knip": "6.53.0",
     "modele-social": "11.1.0",
+    "oxfmt": "0.82.0",
+    "oxlint": "1.97.0",
+    "oxlint-tsgolint": "7.0.2009",
     "playwright-core": "1.65.2",
-    "publicodes": "1.10.4"
-  },
-  "repository": {
-    "type": "git",
-    "url": "git+https://github.com/cmnemoi/simulateur-statut.git"
-  },
-  "homepage": "https://cmnemoi.com/simulateur"
+    "publicodes": "1.10.4",
+    "typescript": "7.0.2"
+  }
 }
