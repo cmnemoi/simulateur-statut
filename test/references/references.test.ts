@@ -1,6 +1,7 @@
 import test from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import type { TauxDeCotisations } from "../../src/core/domain/social/taux-de-cotisations.ts";
 import { CAS, CAS_AUX_TAUX_PERIMES } from "./cas.ts";
 import { rapportDeReference } from "./rapport.ts";
 
@@ -10,7 +11,11 @@ const PRECISION_RELATIVE = 1e-9;
 // les ratios sont petits : un centime n'a pas de sens pour eux
 const PRECISION_DES_RATIOS = 1e-7;
 
-type Reference = { tauxUrssaf: object; avecTauxDeSecours: unknown; avecTauxUrssaf: unknown };
+type Reference = {
+  tauxUrssaf: TauxDeCotisations;
+  avecTauxDeSecours: unknown;
+  avecTauxUrssaf: unknown;
+};
 const references = JSON.parse(
   readFileSync(new URL("./references.json", import.meta.url), "utf8"),
 ) as Record<string, Reference>;

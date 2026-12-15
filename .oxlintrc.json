@@ -9,7 +9,7 @@
   "options": {
     "typeAware": true
   },
-  "ignorePatterns": ["dist", "src/**/*.js", "**/*.mjs"],
+  "ignorePatterns": ["dist"],
   "rules": {
     "eslint/eqeqeq": "error",
     "eslint/id-length": [
@@ -17,7 +17,7 @@
       {
         "min": 2,
         "properties": "never",
-        "exceptions": ["_"]
+        "exceptions": ["_", "x", "y"]
       }
     ],
     "eslint/max-params": [
@@ -29,7 +29,8 @@
     "eslint/complexity": [
       "error",
       {
-        "max": 10
+        "max": 10,
+        "variant": "modified"
       }
     ],
     "eslint/no-await-in-loop": "off",
@@ -42,7 +43,12 @@
     "typescript/no-unsafe-call": "error",
     "typescript/no-unsafe-member-access": "error",
     "typescript/no-unsafe-return": "error",
-    "typescript/switch-exhaustiveness-check": "error",
+    "typescript/switch-exhaustiveness-check": [
+      "error",
+      {
+        "considerDefaultExhaustiveForUnions": true
+      }
+    ],
     "typescript/prefer-readonly": "error",
     "typescript/explicit-module-boundary-types": "error",
     "typescript/no-floating-promises": [
@@ -56,7 +62,9 @@
           }
         ]
       }
-    ]
+    ],
+    "typescript/consistent-return": "off",
+    "unicorn/consistent-function-scoping": "off"
   },
   "overrides": [
     {
@@ -67,7 +75,7 @@
           {
             "patterns": [
               {
-                "group": ["**/application/**", "**/infrastructure/**", "[a-z@]*"],
+                "regex": "^[^.]|/(application|infrastructure)/",
                 "message": "Le domaine ne dépend de rien d'autre."
               }
             ]
@@ -83,7 +91,7 @@
           {
             "patterns": [
               {
-                "group": ["**/infrastructure/**", "[a-z@]*"],
+                "regex": "^[^.]|/infrastructure/",
                 "message": "L'application ne connaît que le domaine."
               }
             ]
@@ -96,6 +104,19 @@
       "rules": {
         "typescript/no-non-null-assertion": "off",
         "typescript/no-unsafe-type-assertion": "off"
+      }
+    },
+    {
+      "files": ["src/index.ts"],
+      "rules": {
+        "eslint/no-new": "off"
+      }
+    },
+    {
+      "files": ["src/infrastructure/moteur-urssaf/**"],
+      "rules": {
+        "unicorn/require-post-message-target-origin": "off",
+        "unicorn/prefer-add-event-listener": "off"
       }
     }
   ]

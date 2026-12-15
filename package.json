@@ -16,12 +16,12 @@
   "exports": "./dist/simulateur-statut.js",
   "scripts": {
     "check": "tsc --noEmit && oxlint --deny-warnings && oxfmt --check . && knip",
-    "law": "node scripts/extract-law.mjs",
-    "test": "node scripts/check-law.mjs && npm run test:unit",
-    "test:unit": "DRIVERS=unit node --test --test-timeout=60000 \"test/**/*.test.{mjs,ts}\"",
+    "law": "node scripts/extract-law.ts",
+    "test": "node scripts/check-law.ts && npm run test:unit",
+    "test:unit": "DRIVERS=unit node --test --test-timeout=60000 \"test/**/*.test.ts\"",
     "test:e2e": "DRIVERS=e2e node --test --test-timeout=60000 --test-isolation=none \"test/scenarios/*.test.ts\"",
     "references": "node test/references/figer.ts",
-    "build": "npm run law && npm run check && npm test && node scripts/build.mjs",
+    "build": "npm run law && npm run check && npm test && node scripts/build.ts",
     "dev": "npm run build && python3 -m http.server 4330 --directory dist",
     "prepack": "npm run build"
   },

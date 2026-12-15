@@ -3,7 +3,7 @@
     "target": "ES2024",
     "module": "nodenext",
     "moduleResolution": "nodenext",
-    "lib": ["ES2024", "DOM", "DOM.Iterable"],
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
     "types": ["node"],
     "noEmit": true,
     "strict": true,
@@ -17,9 +17,8 @@
     "erasableSyntaxOnly": true,
     "allowImportingTsExtensions": true,
     "resolveJsonModule": true,
-    "allowJs": true,
-    "checkJs": false,
-    "skipLibCheck": true
+    "skipLibCheck": true,
+    "noImplicitReturns": true
   },
   "include": ["src", "test", "scripts"]
 }

@@ -2,13 +2,12 @@
   "$schema": "./node_modules/oxfmt/configuration_schema.json",
   "ignorePatterns": [
     "dist",
-    "src/**/*.js",
-    "**/*.mjs",
     "**/*.html",
     "**/*.css",
     "**/*.md",
     "test/references/references.json",
     "package-lock.json",
-    ".release-please-manifest.json"
+    ".release-please-manifest.json",
+    "src/infrastructure/loi/loi-officielle.ts"
   ]
 }
