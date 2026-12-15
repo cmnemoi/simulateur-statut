@@ -1,0 +1,31 @@
+test/drivers/e2e/pilote-e2e.ts
+  s_8d37a132c2be43::t_645f6107d6a2ea 6,95-102,206
+src/widget/ui.js
+  s_8d37a132c2be43::t_645f6107d6a2ea 85,110-112
+test/scenarios/cotisations.test.ts
+  s_8d37a132c2be43::t_645f6107d6a2ea 37-47
+test/scenarios/reglages.test.ts
+  s_8d37a132c2be43::t_645f6107d6a2ea 42-54
+test/dsl/simulateur.ts
+  s_8d37a132c2be43::t_645f6107d6a2ea 5,42
+test/dsl/pilote-du-simulateur.ts
+  s_8d37a132c2be43::t_645f6107d6a2ea 35-36,67
+docs/plans/refactorisation.md
+  s_8d37a132c2be43::t_a0a06dde2ba6a8 232-233
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "c4d5c930337b127124a4074f8f963fd0cd8b9350",
+  "prompts": {},
+  "sessions": {
+    "s_8d37a132c2be43": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37731dc3-4dc0-4298-89c7-bd5da025ab8d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Charles-Meldhine Madi Mnemoi <icdk5b4zf@relay.firefox.com>"
+    }
+  }
+}
