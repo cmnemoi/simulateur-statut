@@ -1,0 +1,19 @@
+mise.toml
+  s_8d37a132c2be43::t_c7ab3e88fc1884 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "89da7cf7e4b29d55516918e80b8eba7c82292dee",
+  "prompts": {},
+  "sessions": {
+    "s_8d37a132c2be43": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37731dc3-4dc0-4298-89c7-bd5da025ab8d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Charles-Meldhine Madi Mnemoi <icdk5b4zf@relay.firefox.com>"
+    }
+  }
+}
