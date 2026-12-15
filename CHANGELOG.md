@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/cmnemoi/simulateur-statut/compare/v0.1.1...v0.2.0) (2026-12-15)
+
+
+### Features
+
+* dire que le simulateur est open source, avec un lien vers le code ([5253412](https://github.com/cmnemoi/simulateur-statut/commit/52534126fd62544d7a78c728816cceb556a99e4e))
+
 ## [0.1.1](https://github.com/cmnemoi/simulateur-statut/compare/v0.1.0...v0.1.1) (2026-12-15)
 
 
