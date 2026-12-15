@@ -227,10 +227,8 @@ Il se lance à la main avec `npm run test:mutation`, hors CI : il est trop lent 
 
 La refactorisation les conserve. Chacun aura un test rouge, puis un commit `fix:`.
 
-1. **Micro, nombre impair d'années.** Le bilan moyenne deux années, mais « Investi par an » suit les années réelles.
-   Mesuré : 11 007,73 € d'écart avec une seule année de travail.
-2. **Micro, année basse en déficit.** Ce déficit est ramené à zéro, ce qui surestime la micro.
-   Mesuré avec 4 000 € de salaire : 3 372,18 € de trop par an. Avec 5 000 € : 9 372,18 €.
+1. **Corrigé. Micro, nombre impair d'années.** Le bilan suit maintenant les années réellement travaillées.
+2. **Corrigé. Micro, année basse en déficit.** L'année pleine paie maintenant la différence avant d'investir.
 3. **Âge d'arrêt.** `run()` affiche et enregistre l'ancienne valeur avant de la corriger. Lu dans le code, pas reproduit.
 4. **Moteur URSSAF en erreur sur un calcul.** Avec 100 € × 20 jours, le moteur réel rend une erreur : reproduit hors navigateur.
    D'après le code, l'interface redemande alors les taux sans fin et n'affiche jamais le message de secours.

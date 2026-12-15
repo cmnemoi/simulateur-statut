@@ -67,7 +67,7 @@ export function mountSimulator(root){
    const ca=la['Coût total'],cb=lb['Coût total'],[c1,c2]=tone(ca.value.cost,cb.value.cost,true);
    h+=row('Coût total : impôts, charges, frais et dons sur toute la période',`<td class="${c1}">${k(ca.value.cost)}</td>`,`<td class="${c2}">${k(cb.value.cost)}</td>`);
    $('cmp').innerHTML=h+'</tbody>';
-   $('cmpNote').textContent=`Première année. Clique sur une stratégie du classement pour la comparer à la première.${(A.alt||B.alt)?' En micro, les montants sont une moyenne sur deux ans.':''}`;
+   $('cmpNote').textContent=`Première année. Clique sur une stratégie du classement pour la comparer à la première.${(A.alt||B.alt)?' En micro, les montants sont une moyenne sur tes années de travail.':''}`;
    $('cmpFoot').textContent="« Net pour toi » : ce que tu toucherais en retirant ce que tu as investi, sans les gains. En société, l'IS taxe les gains chaque année ; en PEA ou en CTO perso, seulement à la vente. Le classement en tient compte."}
   function sync(){
    for(const kk of ['tjm','jours','salaire']){const n=$('n-'+kk);if(root.activeElement!==n)n.value=st[kk].toLocaleString('fr-FR');$('r-'+kk).value=st[kk]}

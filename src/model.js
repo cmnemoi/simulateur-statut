@@ -83,7 +83,9 @@ function simulate(o){
   // --- Micro : année pleine / année sous le plafond en alternance
   const micro=ca=>{const cot=ca*microRate,ir=irBar(ca*LP.microTaxableShare),base=ca-cot-ir-o.fraisMicro-E-A,D=dr*base,R=pRed(D,ir,ca*LP.microTaxableShare),inv=base-D+R-L;return{ca,cot,ir,D,R,inv}};
   const mF=micro(caFull),mL=micro(caLow);
-  const microC=[...Array(N)].map((_,i)=>Math.max(0,(i%2===0||caFull<=MICRO_MAX?mF:mL).inv));
+  const microYears=[...Array(N)].map((_,i)=>i%2===0||caFull<=MICRO_MAX?mF:mL);
+  // une année basse qui ne suffit pas pour vivre est payée par l'épargne de l'année pleine qui la précède
+  const microC=microYears.map((y,i)=>Math.max(0,y.inv+Math.min(0,y===mF&&microYears[i+1]===mL?mL.inv:0)));
   // --- EURL : rémunération TNS
   const RlE=lv.live,RlS=lv.liveSal,eurlLive=RlE*(1+(o.tnsLive??o.cotTNS)); // salaire = vivre + ton don sur ce salaire
   const Rt=M/(1+(o.tnsRem??o.cotTNS)),irRt=irBar(tT(Rt)),dRt=dr*(Rt-irRt),rRt=pRed(dRt,irRt,tT(Rt)),eurlRemInv=Rt-irRt-dRt+rRt-L;
@@ -155,10 +157,10 @@ function simulate(o){
   const ctoInv=(p,isDue)=>{const c=cDon(p,isDue,1);return {don:c.D-c.R,inv:c.inv}};
   const holdInv=inv=>{const qp=isTax(Math.max(0,LM.motherDaughterQuota*inv-o.hCost),red);return {qp,inv:inv-o.hCost-qp}};
   const S=[];
-  const avg=f=>(mF[f]+(caFull>MICRO_MAX?mL[f]:mF[f]))/2;
+  const avg=f=>microYears.reduce((a,y)=>a+y[f],0)/N;
   S.push({k:'micro',n:'Micro à vie, en alternance',sub:caFull>MICRO_MAX?`Moins de jours facturés : ${o.jours} une année, ${lowDays} la suivante`:'Sous le plafond chaque année, mêmes jours que les autres',
-    inv:microC.reduce((a,b)=>a+b,0)/N,d:perso(microC),days:caFull>MICRO_MAX?(o.jours-lowDays):0,alt:true,
-    det:flow({net:avg('ca')-avg('cot')-avg('ir')-o.fraisMicro-E-A,inv:microC.reduce((a,b)=>a+b,0)/N,where:'PEA puis CTO perso',ca:avg('ca'),fees:o.fraisMicro,cot:avg('cot'),tax:avg('ir'),don:avg('D')-avg('R'),exit:PERSO,parts:{fees:[['Frais de la micro',o.fraisMicro]],cot:[['Sur ton chiffre d\'affaires',avg('cot')]],tax:[[IR,avg('ir')]]}})});
+    inv:avg('inv'),d:perso(microC),days:caFull>MICRO_MAX?(o.jours-lowDays):0,alt:true,
+    det:flow({net:avg('ca')-avg('cot')-avg('ir')-o.fraisMicro-E-A,inv:avg('inv'),where:'PEA puis CTO perso',ca:avg('ca'),fees:o.fraisMicro,cot:avg('cot'),tax:avg('ir'),don:avg('D')-avg('R'),exit:PERSO,parts:{fees:[['Frais de la micro',o.fraisMicro]],cot:[['Sur ton chiffre d\'affaires',avg('cot')]],tax:[[IR,avg('ir')]]}})});
   S.push({k:'eurlRem',n:'EURL, tout en rémunération',sub:'Puis PEA, puis CTO perso',inv:eurlRemInv,d:perso(Array(N).fill(eurlRemInv)),
     det:flow({net:Rt-irRt,inv:eurlRemInv,where:'PEA puis CTO perso',fees:o.frais,cot:M-Rt,tax:irRt,don:dRt-rRt,exit:PERSO,parts:{fees:[[CPT,o.frais]],cot:[[REM,M-Rt]],tax:[[IR,irRt]]}})});
   // Portage salarial : frais de gestion, puis tout le reste en salaire ; l'assurance RC est incluse

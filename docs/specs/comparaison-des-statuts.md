@@ -37,6 +37,12 @@ Le loyer du bureau, versé au freelance, s'ajoute aux entrées. Une stratégie e
 Au-dessus du plafond, la micro facture moins de jours une année sur deux.
 Un chiffre d'affaires égal au plafond reste une année pleine.
 
+### La micro met de côté pour son année basse
+`{#micro::met-de-cote-pour-l-annee-basse}`
+
+Si l'année basse ne suffit pas pour vivre, l'année pleine qui la précède paie la différence avant d'investir.
+Le bilan de la micro est la moyenne des années réellement travaillées. Si cette moyenne est négative, la micro est en déficit.
+
 ### Le classement suit le patrimoine net final
 `{#classement::suit-le-patrimoine-net}`
 
