@@ -11,7 +11,9 @@
   ],
   "scripts": {
     "law": "node scripts/extract-law.mjs",
-    "test": "node scripts/check-law.mjs && node --test",
+    "test": "node scripts/check-law.mjs && npm run test:unit",
+    "test:unit": "node --test \"test/**/*.test.{mjs,ts}\"",
+    "references": "npm run build && node test/references/figer.ts",
     "build": "npm run law && npm test && node scripts/build.mjs",
     "dev": "npm run build && python3 -m http.server 4330 --directory dist",
     "prepack": "npm run build"
