@@ -1,6 +1,6 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {DEFAULTS,buildReport,runSimulation} from '../src/app.js'
+import {DEFAULTS,buildReport,runSimulation} from '../../src/app.js'
 
 const simulate=(changes={})=>runSimulation({...DEFAULTS,...changes},null)
 

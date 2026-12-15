@@ -20,3 +20,5 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      # Les mêmes scénarios que les tests unitaires, dans le Chrome du runner, sur le paquet construit.
+      - run: npm run test:e2e

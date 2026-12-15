@@ -37,6 +37,7 @@ export const CAS: Record<string, Record<string, unknown>> = {
   'déficit de société reporté': {tjm: 700, salaire: 2500, age: 62, stop: 64, sCost: 4000, after: 10, r: 0.02},
   'déficit du contrat de capitalisation reporté': {tjm: 700, salaire: 2500, age: 63, stop: 64, sCost: 4000, after: 20, r: 0.1},
   'capital de départ, bilan à l\'âge exact de la pension': {cap0: 1000000, priorQ: 172, salaire: 5000, tjm: 1000},
+  'bilan à 67 ans, âge exact de la pension incomplète': {after: 3, salaire: 5000, tjm: 1000, cap0: 1000000},
   'plafond du mécénat au-delà de 20 000 €': {tjm: 3000, jours: 254, infl: 0.04, age: 18, stop: 75, don: 0.2, donRed: true},
   'bureau, entre deux tranches d\'impôt': {officeM2: 10, salaire: 2100},
   'PEA déjà plein': {peaRoom: 0},

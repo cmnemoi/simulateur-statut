@@ -2,7 +2,7 @@
 // Entrée : niveaux de rémunération annuels. Sortie : taux de cotisations et ratios net imposable / net.
 import Engine from 'publicodes'
 import rules from 'modele-social'
-import pkg from 'modele-social/package.json'
+import pkg from 'modele-social/package.json' with {type:'json'}
 const engine=new Engine(rules,{logger:{log(){},warn(){},error(){}}})
 const val=(sit,rule)=>{engine.setSituation(sit);const v=engine.evaluate({valeur:rule,unité:'€/an'}).nodeValue;if(typeof v!=='number'||!isFinite(v))throw new Error(rule);return v}
 const eurl={'entreprise . catégorie juridique':"'SARL'",'entreprise . associés':"'unique'",'entreprise . imposition':"'IS'"}
