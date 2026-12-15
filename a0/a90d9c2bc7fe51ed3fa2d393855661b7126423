@@ -1,0 +1,69 @@
+src/core/domain/placements/portefeuille-personnel.ts
+  s_8d37a132c2be43::t_91e2e3a6938309 5-6,21-26,28,31-33,38-44,47-53,62,67
+src/core/domain/placements/contrat-de-capitalisation.ts
+  s_8d37a132c2be43::t_91e2e3a6938309 9-26,53-61,63-68,70-85,95-102
+src/core/domain/strategies/societe-en-dividendes.ts
+  s_8d37a132c2be43::t_91e2e3a6938309 54
+src/core/domain/placements/compte.ts
+  s_8d37a132c2be43::t_91e2e3a6938309 2,6,8-9,11-13,16-17,20-22,26
+src/core/domain/valeurs/horizon.ts
+  s_8d37a132c2be43::t_91e2e3a6938309 28-41
+src/core/domain/valeurs/versement.ts
+  s_8d37a132c2be43::t_91e2e3a6938309 1-29
+src/core/domain/strategies/micro-et-portage.ts
+  s_8d37a132c2be43::t_91e2e3a6938309 42
+src/core/application/lignes-de-detail.ts
+  s_8d37a132c2be43::t_49210aa094ee00 1-8,13-19,21-43,61,63-67,69,71-72,103-104,110-111,117-118,128-129,136-137,143-144,156,163,167,169,176-181,188-189,194-196,201,203,206,209,213-214,217-218,221-230
+  s_8d37a132c2be43::t_91e2e3a6938309 58,75,97,114
+src/core/domain/strategies/strategie.ts
+  s_8d37a132c2be43::t_91e2e3a6938309 32-33
+src/core/application/rapport.ts
+  s_8d37a132c2be43::t_49210aa094ee00 89-172,174
+src/core/application/reperes.ts
+  s_8d37a132c2be43::t_49210aa094ee00 1,4-11,19,23
+src/infrastructure/widget/tableau-comparatif.ts
+  s_8d37a132c2be43::t_49210aa094ee00 3,15-16,79,91,95,97,101,103,115-116,119-120,122,135-137,146-147,168-169,174,177-186,189-190,214-217
+src/core/domain/placements/capital-deja-investi.ts
+  s_8d37a132c2be43::t_91e2e3a6938309 4,10,16,28-32
+src/core/domain/valeurs/solde.ts
+  s_8d37a132c2be43::t_91e2e3a6938309 1-53
+src/core/application/simulateur.ts
+  s_8d37a132c2be43::t_91e2e3a6938309 183,193
+test/core/solde.test.ts
+  s_8d37a132c2be43::t_49210aa094ee00 1-28,31-32
+  s_8d37a132c2be43::t_a411c382e990dd 29-30
+src/core/domain/bilan-annuel.ts
+  s_8d37a132c2be43::t_91e2e3a6938309 2,64-98,109,112-115,118-120
+src/core/domain/strategies/catalogue-de-strategies.ts
+  s_8d37a132c2be43::t_91e2e3a6938309 41,46
+src/core/domain/strategies/micro.ts
+  s_8d37a132c2be43::t_91e2e3a6938309 39-42,52
+src/core/domain/trajectoire.ts
+  s_8d37a132c2be43::t_91e2e3a6938309 1,11-12,17-18,28-29,36,83,87-96,98,137-142
+docs/glossaire.md
+  s_8d37a132c2be43::t_ef1c056a393e42 22-23
+src/core/domain/strategies/tout-en-remuneration.ts
+  s_8d37a132c2be43::t_91e2e3a6938309 35,89
+test/references/references.json
+  s_8d37a132c2be43::t_ef1c056a393e42 2-55
+src/core/domain/placements/cto-de-societe.ts
+  s_8d37a132c2be43::t_91e2e3a6938309 8-12,36-57,60-62
+src/core/domain/strategies/societe-qui-place.ts
+  s_8d37a132c2be43::t_91e2e3a6938309 50,61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "a0a90d9c2bc7fe51ed3fa2d393855661b7126423",
+  "prompts": {},
+  "sessions": {
+    "s_8d37a132c2be43": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37731dc3-4dc0-4298-89c7-bd5da025ab8d",
+        "model": "unknown"
+      },
+      "human_author": "Charles-Meldhine Madi Mnemoi <icdk5b4zf@relay.firefox.com>"
+    }
+  }
+}
