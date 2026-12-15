@@ -11,6 +11,8 @@ permissions:
   contents: write
   issues: write
   pull-requests: write
+  # Publication sur npm sans jeton : npm fait confiance à ce workflow (trusted publishing).
+  id-token: write
 
 concurrency:
   group: release
@@ -47,7 +49,8 @@ jobs:
         with:
           node-version: 26
           cache: npm
-      - name: Construire et attacher le paquet
+          registry-url: https://registry.npmjs.org
+      - name: Construire, attacher et publier sur npm le paquet
         if: ${{ steps.release.outputs.release_created }}
         env:
           TAG: ${{ steps.release.outputs.tag_name }}
@@ -55,3 +58,4 @@ jobs:
           npm ci
           npm pack
           gh release upload "$TAG" simulateur-statut-*.tgz
+          npm publish ./simulateur-statut-*.tgz
