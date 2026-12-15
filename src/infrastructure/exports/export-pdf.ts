@@ -342,7 +342,7 @@ function numeroteLesPages(feuille: Feuille): void {
     feuille.pdf.setPage(page);
     feuille.police({ taille: 7.5, couleur: DISCRET });
     feuille.ecrit(
-      "Pas un conseil juridique ou comptable. Refais les calculs et fais-toi accompagner par un expert-comptable.",
+      "Pas un conseil juridique, comptable ou en investissement. Refais les calculs et fais-toi accompagner par un expert-comptable.",
       MARGE,
       HAUTEUR_DU_PIED,
     );
