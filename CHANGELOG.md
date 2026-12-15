@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.1](https://github.com/cmnemoi/simulateur-statut/compare/v0.2.0...v0.2.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* préciser que le simulateur n'est pas un conseil en investissement ([8971c89](https://github.com/cmnemoi/simulateur-statut/commit/8971c890405e8b4df74bcd948daf3eb51aa75289))
+
 ## [0.2.0](https://github.com/cmnemoi/simulateur-statut/compare/v0.1.1...v0.2.0) (2026-12-15)
 
 
