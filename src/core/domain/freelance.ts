@@ -60,15 +60,16 @@ export class Freelance {
     return this.#dons.coutPourLaPersonne(situation);
   }
 
-  /** Tout ce budget part en rémunération. */
+  /** Tout ce budget part en rémunération. Un budget négatif ne verse rien : la perte reste dans le bilan. */
   remunerationAvec(budget: Montant, regime: RegimeSocial): Remuneration {
-    const net = regime.netPour(budget);
+    const verse = budget.auMoins(Montant.ZERO);
+    const net = regime.netPour(verse);
     const revenuImposable = this.revenuImposable(net, regime);
     const impot = this.impotSur(revenuImposable);
     const netApresImpot = net.moins(impot);
     return {
       net,
-      cotisations: budget.moins(net),
+      cotisations: verse.moins(net),
       impot,
       don: this.coutDuDon({ revenuNet: netApresImpot, impotDu: impot, revenuImposable }),
       netApresImpot,

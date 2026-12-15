@@ -24,7 +24,7 @@ export class DonsSansRecu implements Dons {
   }
 
   coutPourLaPersonne({ revenuNet }: { revenuNet: Montant }): Montant {
-    return revenuNet.fois(this.#partDonnee);
+    return revenuNet.auMoins(Montant.ZERO).fois(this.#partDonnee);
   }
 
   coutPourLaSociete({ beneficeNet }: { beneficeNet: Montant }): Montant {
@@ -49,7 +49,7 @@ export class DonsAvecRecu implements Dons {
   }): Montant {
     const { reduction, plafondEnPartDuRevenu } = this.#regles.personnels;
     return this.#cout({
-      don: situation.revenuNet.fois(this.#partDonnee),
+      don: situation.revenuNet.auMoins(Montant.ZERO).fois(this.#partDonnee),
       plafond: situation.revenuImposable.fois(plafondEnPartDuRevenu),
       reduction,
       impotDu: situation.impotDu,

@@ -50,10 +50,10 @@ export class Micro implements Strategie {
 
   /** @spec micro::met-de-cote-pour-l-annee-basse */
   epargnePersonnelle(annee: number): Montant {
-    if (this.#estBasse(annee)) return this.#anneeBasse().resteAInvestir();
+    const reserve = this.#anneeBasse().resteAInvestir().auPlus(Montant.ZERO);
+    if (this.#estBasse(annee)) return this.#anneeBasse().resteAInvestir().moins(reserve);
     const epargne = this.#anneePleine().resteAInvestir();
-    if (!this.#estBasse(annee + 1)) return epargne;
-    return epargne.plus(this.#anneeBasse().resteAInvestir().auPlus(Montant.ZERO));
+    return this.#estBasse(annee + 1) ? epargne.plus(reserve) : epargne;
   }
 
   droitsAPension(): readonly (readonly RevenuCotise[])[] {

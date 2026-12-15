@@ -17,7 +17,10 @@ interface ReglesDuPortefeuille {
   impotDesGains: ImpotDeSortie;
 }
 
-/** Le PEA d'abord, puis un CTO quand le PEA est plein. */
+/**
+ * Le PEA d'abord, puis un CTO quand le PEA est plein.
+ * Ce qui manque une année se paie sur l'épargne des suivantes. @spec bilan::ne-cache-aucune-perte
+ */
 export class PortefeuillePersonnel implements Placement {
   readonly #epargne: (annee: number) => Montant;
   readonly #regles: ReglesDuPortefeuille;
@@ -29,20 +32,24 @@ export class PortefeuillePersonnel implements Placement {
   }
 
   valeursNettes(): Montant[] {
-    const { horizon, rendement } = this.#regles;
+    const { horizon, inflation, rendement } = this.#regles;
     const pea = new Compte();
     const cto = new Compte();
+    let manque = Montant.ZERO;
     return horizon.annees().map((annee) => {
       pea.croit(rendement);
       cto.croit(rendement);
-      if (horizon.estTravaillee(annee)) this.#investit(annee, pea, cto);
+      if (horizon.estTravaillee(annee)) {
+        const disponible = inflation.indexe(this.#epargne(annee), annee).plus(manque);
+        manque = disponible.auPlus(Montant.ZERO);
+        this.#investit(disponible.auMoins(Montant.ZERO), pea, cto);
+      }
       return this.#netDuPea(pea, annee).plus(this.#netDuCto(cto, annee));
     });
   }
 
-  #investit(annee: number, pea: Compte, cto: Compte): void {
-    const { inflation, placeSurLePea } = this.#regles;
-    const epargne = inflation.indexe(this.#epargne(annee).auMoins(Montant.ZERO), annee);
+  #investit(epargne: Montant, pea: Compte, cto: Compte): void {
+    const { placeSurLePea } = this.#regles;
     const versementSurLePea = epargne.auPlus(placeSurLePea.moins(pea.versements()));
     pea.verse(versementSurLePea);
     cto.verse(epargne.moins(versementSurLePea));

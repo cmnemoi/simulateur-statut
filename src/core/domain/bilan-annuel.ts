@@ -29,8 +29,6 @@ interface Repartition {
   vie: Montant;
   /** Déduit par la société, puis touché par le freelance : il ne change pas le reste à investir. */
   loyerDuBureau?: Montant;
-  /** Ce que la société dépense sans l'avoir gagné : ce trou reste dans la société. */
-  perteDeLaSociete?: Montant;
   holding?: PassageParLaHolding;
 }
 
@@ -48,7 +46,6 @@ export class BilanAnnuel {
   readonly vie: Montant;
   readonly loyerDuBureau: Montant;
   readonly holding: PassageParLaHolding | null;
-  readonly #perteDeLaSociete: Montant;
 
   constructor(repartition: Repartition) {
     this.chiffreDAffaires = repartition.chiffreDAffaires;
@@ -61,9 +58,9 @@ export class BilanAnnuel {
     this.vie = repartition.vie;
     this.loyerDuBureau = repartition.loyerDuBureau ?? Montant.ZERO;
     this.holding = repartition.holding ?? null;
-    this.#perteDeLaSociete = repartition.perteDeLaSociete ?? Montant.ZERO;
   }
 
+  /** Négatif si l'année coûte plus qu'elle ne rapporte, où que soit la perte. @spec bilan::ne-cache-aucune-perte */
   resteAInvestir(): Montant {
     const sorties = [
       this.depenses,
@@ -75,7 +72,7 @@ export class BilanAnnuel {
       this.holding?.frais ?? Montant.ZERO,
       this.holding?.impot ?? Montant.ZERO,
     ];
-    return this.chiffreDAffaires.plus(this.#perteDeLaSociete).moins(Montant.somme(sorties));
+    return this.chiffreDAffaires.moins(Montant.somme(sorties));
   }
 
   /** @spec classement::signale-le-deficit */

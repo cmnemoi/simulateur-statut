@@ -19,12 +19,12 @@ function ecartDuBilan(lignes: readonly LigneDeDetail[]): number {
 }
 
 /** @spec bilan::repartit-chaque-euro */
-test("chaque euro facturé est réparti, sans reste, dans toutes les stratégies viables", () => {
+test("chaque euro facturé est réparti, sans reste, même quand une stratégie est en déficit", () => {
   for (const [nom, publies] of Object.entries(CAS)) {
     const { ranking } = simulateurDeTest.simule(depuisReglagesPublies(publies), null);
-    for (const { deficit, details, key } of ranking) {
+    for (const { details, key } of ranking) {
       const ecart = ecartDuBilan(details);
-      assert.ok(deficit || Math.abs(ecart) < CENTIME, `${nom}, ${key} : écart de ${ecart} €`);
+      assert.ok(Math.abs(ecart) < CENTIME, `${nom}, ${key} : écart de ${ecart} €`);
     }
   }
 });
@@ -32,4 +32,16 @@ test("chaque euro facturé est réparti, sans reste, dans toutes les stratégies
 /** @spec reglages::respectent-les-limites */
 test("le PEA respecte le plafond légal des versements", () => {
   assert.equal(REGLAGES_AVANCES.placeSurLePea.max, LAW_MANUAL.values.peaCap.value);
+});
+
+/** @spec bilan::ne-cache-aucune-perte */
+test("une stratégie en déficit ne laisse aucun patrimoine, et une stratégie viable en laisse un", () => {
+  for (const age of [61, 62, 63])
+    for (const officeM2 of [0, 15])
+      for (let salaire = 2000; salaire <= 8000; salaire += 50) {
+        const publies = { age, officeM2, salaire };
+        const { ranking } = simulateurDeTest.simule(depuisReglagesPublies(publies), null);
+        for (const { deficit, finalNet, key } of ranking)
+          assert.equal(deficit, finalNet < 1, `${key}, ${JSON.stringify(publies)} : ${finalNet} €`);
+      }
 });

@@ -94,10 +94,7 @@ export class Portage implements Strategie {
     const { chiffreDAffaires, depensesPro } = this.#activite;
     const fraisDeGestion = chiffreDAffaires.fois(this.#tauxDeGestion);
     const disponible = chiffreDAffaires.moins(fraisDeGestion).moins(depensesPro);
-    const remuneration = this.#freelance.remunerationAvec(
-      disponible.auMoins(Montant.ZERO),
-      this.#cotisations.portage,
-    );
+    const remuneration = this.#freelance.remunerationAvec(disponible, this.#cotisations.portage);
     return new BilanAnnuel({
       chiffreDAffaires,
       netApresImpot: remuneration.netApresImpot,
@@ -107,7 +104,6 @@ export class Portage implements Strategie {
       impots: [{ nature: "revenu", montant: remuneration.impot }],
       dons: remuneration.don,
       vie: this.#freelance.besoinAnnuel,
-      perteDeLaSociete: Montant.ZERO.auDelaDe(disponible),
     });
   }
 

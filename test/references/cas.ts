@@ -23,6 +23,8 @@ export const CAS: Record<string, Record<string, unknown>> = {
   "dons avec reçu fiscal": { donRed: true },
   "gros dons avec reçu fiscal": { donRed: true, don: 0.2, tjm: 3000, jours: 254 },
   "bureau sous-loué": { officeM2: 10 },
+  "bureau, sociétés en perte": { officeM2: 10, salaire: 8000 },
+  "micro, dernière année pleine après un manque": { age: 61, salaire: 4700 },
   "bureau remboursé": { officeM2: 20, officeRent: 25, officeRefund: true },
   "bureau sous le plafond de la micro": { officeM2: 12, tjm: 400, jours: 200, salaire: 2000 },
   "bureau, capital de départ et pension": {

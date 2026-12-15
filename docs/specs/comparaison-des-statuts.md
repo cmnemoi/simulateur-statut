@@ -25,8 +25,15 @@ Le calcul, le classement, la comparaison, les exports, les taux URSSAF et la rep
 ### Chaque euro facturé est réparti
 `{#bilan::repartit-chaque-euro}`
 
-Pour une stratégie viable, le chiffre d'affaires est égal à la somme des sorties et du reste à investir.
-Le loyer du bureau, versé au freelance, s'ajoute aux entrées. Une stratégie en déficit n'est pas concernée.
+Le chiffre d'affaires est égal à la somme des sorties et du reste à investir. En déficit, ce reste est négatif.
+Le loyer du bureau, versé au freelance, s'ajoute aux entrées.
+
+### Une perte n'est jamais cachée
+`{#bilan::ne-cache-aucune-perte}`
+
+Les gains et les pertes s'additionnent avant toute décision. L'ordre du calcul ne change donc pas le résultat.
+Une perte de la société, de la holding ou d'une autre année réduit l'épargne du freelance, loyer du bureau compris.
+On ne cotise pas et on ne donne pas sur une perte.
 
 ### La micro respecte son plafond
 `{#micro::reste-sous-le-plafond}`
@@ -111,6 +118,7 @@ Sauf mention contraire : réglages par défaut et taux de secours.
 - Étant donné 400 € × 209 jours, soit 83 600 €, `micro` et `microPortage` donnent le même patrimoine : 340 k€.
 - Étant donné 400 € × 210 jours, `micro` facture 209 jours une année sur deux et les deux patrimoines diffèrent.
 - Étant donné un salaire de 20 000 €/mois, les onze stratégies sont classées et toutes en déficit.
+- Étant donné un salaire de 8 000 €/mois et un bureau de 10 m², les onze stratégies sont en déficit, à 0 €.
 - Étant donné un capital de départ de 100 000 €, l'ordre du classement ne change pas.
 - Étant donné des réglages aux bornes, aucun montant exporté n'est infini ou absent par erreur de calcul.
 - Étant donné le vrai moteur URSSAF, le premier est `eurlHold` (1 652 k€) et le dernier `portage` (649 k€).

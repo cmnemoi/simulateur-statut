@@ -86,3 +86,23 @@ scenario("les trois montages contestables sont signalés", async (simulateur) =>
   await simulateur.etantDonneUnFreelance();
   await simulateur.alorsSontContestables(["eurlHold", "microPortage", "sasuAll"]);
 });
+
+/** @spec bilan::ne-cache-aucune-perte @spec classement::signale-le-deficit */
+scenario("le loyer du bureau ne cache pas une société en perte", async (simulateur) => {
+  await simulateur.etantDonneUnFreelance({ salaireMensuel: 8000, bureauEnM2: 10 });
+  await simulateur.alorsLePatrimoineNetEst("sasuDiv", { milliersDEuros: 0 });
+  await simulateur.alorsLePatrimoineNetEst("eurlHold", { milliersDEuros: 0 });
+  await simulateur.alorsSontEnDeficit([
+    "micro",
+    "microPortage",
+    "portage",
+    "eurlRem",
+    "eurlCto",
+    "eurlHold",
+    "sasuDiv",
+    "sasuAll",
+    "sasuCto",
+    "sasuCapi",
+    "sasuHold",
+  ]);
+});

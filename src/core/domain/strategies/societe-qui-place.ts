@@ -63,14 +63,14 @@ export class SocieteQuiPlace implements Strategie {
       dons: salaire.don.plus(this.#societe.coutDuDon(1)),
       vie: this.#freelance.besoinAnnuel,
       loyerDuBureau: this.#bureau.loyerAnnuel,
-      perteDeLaSociete: this.#societe.premierePerte(),
       ...(this.#passageParLaHolding && { holding: this.#passageParLaHolding }),
     });
   }
 
-  /** Seul le loyer du bureau arrive chez le freelance au-delà de ce qu'il dépense. */
+  /** Le loyer du bureau, moins ce qui manque à la société ou à sa holding. @spec bilan::ne-cache-aucune-perte */
   epargnePersonnelle(): Montant {
-    return this.#bureau.loyerAnnuel.moins(this.#impotSurLeLoyer());
+    const loyerNet = this.#bureau.loyerAnnuel.moins(this.#impotSurLeLoyer());
+    return this.premiereAnnee().resteAInvestir().auPlus(loyerNet);
   }
 
   droitsAPension(): readonly (readonly RevenuCotise[])[] {

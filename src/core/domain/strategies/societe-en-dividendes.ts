@@ -80,7 +80,6 @@ export class SasuEnDividendes implements Strategie {
       dons: Montant.somme([salaire.don, this.#societe.coutDuDon(1), donSurDividendes]),
       vie: this.#freelance.besoinAnnuel,
       loyerDuBureau: this.#bureau.loyerAnnuel,
-      perteDeLaSociete: this.#societe.premierePerte(),
     });
   }
 
