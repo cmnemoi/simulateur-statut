@@ -1,0 +1,19 @@
+README.md
+  s_8d37a132c2be43::t_530574be6d411b 61
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "98fbbb8a781edd2782e2bc673fe6a6c1b3e5aaa0",
+  "prompts": {},
+  "sessions": {
+    "s_8d37a132c2be43": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37731dc3-4dc0-4298-89c7-bd5da025ab8d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Charles-Meldhine Madi Mnemoi <icdk5b4zf@relay.firefox.com>"
+    }
+  }
+}
