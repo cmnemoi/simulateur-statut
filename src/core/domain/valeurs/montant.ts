@@ -1,16 +1,23 @@
-/** Une somme en euros, immuable. */
+const UNITES_PAR_EURO = 10_000;
+
+/**
+ * Une somme en euros, immuable. Elle compte des dix-millièmes d'euro entiers :
+ * les additions tombent juste, et l'arrondi reste invisible après des dizaines d'années d'intérêts.
+ */
 export class Montant {
   static readonly ZERO = new Montant(0);
 
-  readonly #euros: number;
+  readonly #unites: number;
 
-  private constructor(euros: number) {
-    this.#euros = euros;
+  private constructor(unites: number) {
+    // un zéro négatif s'afficherait « -0 € »
+    const entier = Math.round(unites) + 0;
+    if (!Number.isSafeInteger(entier)) throw new Error(`Montant hors limites : ${unites}`);
+    this.#unites = entier;
   }
 
   static euros(euros: number): Montant {
-    if (!Number.isFinite(euros)) throw new Error(`Montant illisible : ${euros}`);
-    return new Montant(euros);
+    return new Montant(euros * UNITES_PAR_EURO);
   }
 
   static somme(montants: readonly Montant[]): Montant {
@@ -18,19 +25,19 @@ export class Montant {
   }
 
   plus(autre: Montant): Montant {
-    return new Montant(this.#euros + autre.#euros);
+    return new Montant(this.#unites + autre.#unites);
   }
 
   moins(autre: Montant): Montant {
-    return new Montant(this.#euros - autre.#euros);
+    return new Montant(this.#unites - autre.#unites);
   }
 
   fois(facteur: number): Montant {
-    return Montant.euros(this.#euros * facteur);
+    return new Montant(this.#unites * facteur);
   }
 
   divisePar(diviseur: number): Montant {
-    return Montant.euros(this.#euros / diviseur);
+    return new Montant(this.#unites / diviseur);
   }
 
   auMoins(plancher: Montant): Montant {
@@ -47,15 +54,15 @@ export class Montant {
   }
 
   depasse(autre: Montant): boolean {
-    return this.#euros > autre.#euros;
+    return this.#unites > autre.#unites;
   }
 
   /** Ce montant rapporté à un autre : 0,3 pour 30 € sur 100 €. */
   rapporteA(autre: Montant): number {
-    return this.#euros / autre.#euros;
+    return this.#unites / autre.#unites;
   }
 
   enEuros(): number {
-    return this.#euros;
+    return this.#unites / UNITES_PAR_EURO;
   }
 }
