@@ -58,7 +58,7 @@ npm run test:e2e   # les mêmes scénarios dans Chrome, sur dist/ : lancer build
 [CONTRIBUTING.md](CONTRIBUTING.md) explique comment ajouter une stratégie, mettre à jour la loi et publier une version.
 
 - [Spec](docs/specs/comparaison-des-statuts.md) : ce que le simulateur garantit. Chaque comportement a un identifiant, comme `{#bilan::repartit-chaque-euro}`, repris dans les tests et le code avec `@spec`.
-- [Glossaire](docs/glossaire.md) : les mots du code.
+- [Glossaire](docs/glossaire.md) : le [langage ubiquitaire](https://martinfowler.com/bliki/UbiquitousLanguage.html) du code.
 
 ## Licence
 
