@@ -1,25 +1,46 @@
-import { type BilanAnnuel, type Poste, totalDe } from "../domain/bilan-annuel.ts";
+import {
+  type BilanAnnuel,
+  type Charge,
+  type Frais,
+  type Impot,
+  type Poste,
+  totalDe,
+} from "../domain/bilan-annuel.ts";
 import type { Contexte } from "../domain/contexte.ts";
 import type { ArgentEnSociete } from "../domain/strategies/strategie.ts";
 import type { Trajectoire } from "../domain/trajectoire.ts";
 import { Montant } from "../domain/valeurs/montant.ts";
-import { LIBELLES, type LigneDeDetail, type PensionDuRapport } from "./rapport.ts";
+import {
+  type CleDeSousLigne,
+  type CleDeTotal,
+  LIBELLES,
+  type LigneDeDetail,
+  type PensionDuRapport,
+} from "./rapport.ts";
 
-const SOUS_LIGNES = {
-  comptable: "Comptable de la société",
-  micro: "Frais de la micro",
-  gestionDuPortage: "Frais de gestion du portage",
-  chiffreDAffaires: "Sur ton chiffre d'affaires",
-  remuneration: "Sur ta rémunération",
-  dividendes: "Sur tes dividendes",
-  taxePuma: "Taxe PUMa, faute de revenus d'activité",
-} as const;
-const SOUS_LIGNES_DES_IMPOTS = {
-  revenu: "Impôt sur le revenu",
-  societe: "IS de la société",
-  dividendes: "Impôt sur tes dividendes",
-  loyer: "Impôt et prélèvements sur le loyer",
-} as const;
+const SOUS_LIGNES: {
+  frais: Record<Frais, CleDeSousLigne>;
+  cotisations: Record<Charge, CleDeSousLigne>;
+  impots: Record<Impot, CleDeSousLigne>;
+} = {
+  frais: {
+    comptable: "accounting",
+    micro: "microFees",
+    gestionDuPortage: "umbrellaFees",
+  },
+  cotisations: {
+    chiffreDAffaires: "revenueContributions",
+    remuneration: "payContributions",
+    dividendes: "dividendContributions",
+    taxePuma: "pumaTax",
+  },
+  impots: {
+    revenu: "incomeTax",
+    societe: "corporateTax",
+    dividendes: "dividendTax",
+    loyer: "rentTax",
+  },
+};
 const SUPPORTS: Record<ArgentEnSociete["support"], string> = {
   ctoDeLaSociete: "CTO de la société",
   ctoDeLEurl: "CTO de l'EURL",
@@ -34,23 +55,24 @@ export function lignesDeDetail(
   sansPrelevements: Montant,
   contexte: Contexte,
 ): LigneDeDetail[] {
-  const bilan = trajectoire.premiereAnnee;
+  const bilan = trajectoire.bilanMoyen;
   return [
     ...chiffresCles(trajectoire, sansPrelevements, contexte),
-    ligneDEntree(LIBELLES.chiffreDAffaires, bilan.chiffreDAffaires),
+    ligneDEntree("revenue", bilan.chiffreDAffaires),
     ...depenses(bilan, contexte),
-    ...total(LIBELLES.frais, bilan.frais, SOUS_LIGNES),
-    ...total(LIBELLES.cotisations, bilan.cotisations, SOUS_LIGNES),
-    ...total(LIBELLES.impots, bilan.impots, SOUS_LIGNES_DES_IMPOTS),
-    ligneDeSortie(LIBELLES.dons, bilan.dons),
-    ligneDeSortie(LIBELLES.vie, bilan.vie),
+    ...total("fees", bilan.frais, SOUS_LIGNES.frais),
+    ...total("contributions", bilan.cotisations, SOUS_LIGNES.cotisations),
+    ...total("taxes", bilan.impots, SOUS_LIGNES.impots),
+    ligneDeSortie("donations", bilan.dons),
+    ligneDeSortie("living", bilan.vie),
     ...passageParLaHolding(bilan),
-    ...(aUnBureau(contexte) ? [ligneDEntree(LIBELLES.loyer, bilan.loyerDuBureau)] : []),
+    ...(aUnBureau(contexte) ? [ligneDEntree("rentReceived", bilan.loyerDuBureau)] : []),
     {
-      label: LIBELLES.reste,
+      key: "remainder",
+      label: LIBELLES.remainder,
       group: "flow",
       kind: "eurResult",
-      value: bilan.resteAInvestir().enEuros(),
+      value: bilan.solde().enEuros(),
     },
   ];
 }
@@ -72,25 +94,28 @@ function chiffresCles(
   sansPrelevements: Montant,
   { pfu, reglages }: Contexte,
 ): LigneDeDetail[] {
-  const { premiereAnnee: bilan, strategie } = trajectoire;
+  const { bilanMoyen: bilan, strategie } = trajectoire;
   const garde = trajectoire.patrimoineFinal();
   const pension = pensionDuRapport(trajectoire);
   const enSociete = strategie.argentEnSociete;
   return [
     {
-      label: LIBELLES.netMensuel,
+      key: "monthlyNet",
+      label: LIBELLES.monthlyNet,
       group: "key",
       kind: "eurMonth",
       value: bilan.netApresImpot.divisePar(12).enEuros(),
     },
     {
-      label: LIBELLES.investi,
+      key: "invested",
+      label: LIBELLES.invested,
       group: "key",
       kind: "eur",
-      value: bilan.resteAInvestir().auMoins(Montant.ZERO).enEuros(),
+      value: Math.max(0, bilan.solde().enEuros()),
     },
     {
-      label: LIBELLES.coutTotal,
+      key: "totalCost",
+      label: LIBELLES.totalCost,
       group: "key",
       kind: "costShare",
       value: {
@@ -100,20 +125,23 @@ function chiffresCles(
     },
     ...(reglages.pensionComptee ? [lignePension(pension)] : []),
     {
-      label: LIBELLES.support,
+      key: "placement",
+      label: LIBELLES.placement,
       group: "key",
       kind: "text",
       value: enSociete ? SUPPORTS[enSociete.support] : "PEA puis CTO perso",
     },
     enSociete
       ? {
-          label: LIBELLES.impotDeSortie,
+          key: "exitTax",
+          label: LIBELLES.exitTax,
           group: "key",
           kind: "exitAll",
           value: enSociete.impotDeSortie.tauxAvantLaPension,
         }
       : {
-          label: LIBELLES.impotDeSortie,
+          key: "exitTax",
+          label: LIBELLES.exitTax,
           group: "key",
           kind: "exitGains",
           value: {
@@ -125,73 +153,81 @@ function chiffresCles(
 }
 
 function lignePension(pension: PensionDuRapport | null): LigneDeDetail {
-  const commun = { label: LIBELLES.pension, group: "key" } as const;
+  const commun = { key: "pension", label: LIBELLES.pension, group: "key" } as const;
   return pension
     ? { ...commun, kind: "pension", value: pension }
     : { ...commun, kind: "text", value: "Moteur de l'URSSAF requis" };
 }
 
 function depenses(bilan: BilanAnnuel, contexte: Contexte): LigneDeDetail[] {
-  const totalDesDepenses = ligneDeSortie(
-    LIBELLES.depenses,
-    bilan.depenses.plus(bilan.loyerDuBureau),
-  );
+  const totalDesDepenses = ligneDeSortie("expenses", bilan.depenses.plus(bilan.loyerDuBureau));
   if (!aUnBureau(contexte)) return [totalDesDepenses];
   return [
     totalDesDepenses,
-    sousLigne(LIBELLES.depenses, "Dépenses pro et assurances", bilan.depenses),
+    sousLigne("expenses", "proExpenses", bilan.depenses),
     ...(bilan.loyerDuBureau.depasse(Montant.ZERO)
-      ? [sousLigne(LIBELLES.depenses, "Loyer de ton bureau", bilan.loyerDuBureau)]
+      ? [sousLigne("expenses", "officeRent", bilan.loyerDuBureau)]
       : []),
   ];
 }
 
 function passageParLaHolding({ holding }: BilanAnnuel): LigneDeDetail[] {
   if (!holding) return [];
-  const sortie = (label: string, montant: Montant): LigneDeDetail => ({
-    label,
+  const sortie = (
+    key: "holdingFees" | "holdingContributions" | "holdingTax",
+    montant: Montant,
+  ): LigneDeDetail => ({
+    key,
+    label: LIBELLES[key],
     group: "hold",
     kind: "eurOut",
     value: montant.enEuros(),
   });
   return [
     {
-      label: LIBELLES.dividendesALaHolding,
+      key: "holdingDividends",
+      label: LIBELLES.holdingDividends,
       group: "hold",
       kind: "eur",
       value: holding.dividendes.enEuros(),
     },
-    sortie("Frais de la holding", holding.frais),
-    ...(holding.evitentDesCotisations
-      ? [sortie("Cotisations sur ces dividendes (contestable)", Montant.ZERO)]
-      : []),
-    sortie("IS de la holding, sur 5 % de ces dividendes", holding.impot),
+    sortie("holdingFees", holding.frais),
+    ...(holding.evitentDesCotisations ? [sortie("holdingContributions", Montant.ZERO)] : []),
+    sortie("holdingTax", holding.impot),
   ];
 }
 
 function total<Nature extends string>(
-  label: string,
+  key: CleDeTotal,
   postes: readonly Poste<Nature>[],
-  libelles: Record<Nature, string>,
+  sousLignes: Record<Nature, CleDeSousLigne>,
 ): LigneDeDetail[] {
   return [
-    ligneDeSortie(label, totalDe(postes)),
+    ligneDeSortie(key, totalDe(postes)),
     ...postes
       .filter(({ montant }) => Math.abs(montant.enEuros()) >= PLUS_PETIT_MONTANT_AFFICHE)
-      .map(({ nature, montant }) => sousLigne(label, libelles[nature], montant)),
+      .map(({ nature, montant }) => sousLigne(key, sousLignes[nature], montant)),
   ];
 }
 
-function ligneDEntree(label: string, montant: Montant): LigneDeDetail {
-  return { label, group: "flow", kind: "eur", value: montant.enEuros() };
+function ligneDEntree(key: "revenue" | "rentReceived", montant: Montant): LigneDeDetail {
+  return { key, label: LIBELLES[key], group: "flow", kind: "eur", value: montant.enEuros() };
 }
 
-function ligneDeSortie(label: string, montant: Montant): LigneDeDetail {
-  return { label, group: "flow", kind: "eurOut", value: montant.enEuros() };
+function ligneDeSortie(key: CleDeTotal | "donations" | "living", montant: Montant): LigneDeDetail {
+  return { key, label: LIBELLES[key], group: "flow", kind: "eurOut", value: montant.enEuros() };
 }
 
-function sousLigne(parent: string, label: string, montant: Montant): LigneDeDetail {
-  return { label, group: "sub", kind: "eurOut", value: montant.enEuros(), parent };
+function sousLigne(parentKey: CleDeTotal, key: CleDeSousLigne, montant: Montant): LigneDeDetail {
+  return {
+    key,
+    label: LIBELLES[key],
+    group: "sub",
+    kind: "eurOut",
+    value: montant.enEuros(),
+    parentKey,
+    parent: LIBELLES[parentKey],
+  };
 }
 
 function aUnBureau({ bureau }: Contexte): boolean {

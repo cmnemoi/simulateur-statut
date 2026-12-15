@@ -1,19 +1,21 @@
-import type { BilanAnnuel } from "./bilan-annuel.ts";
+import { BilanAnnuel } from "./bilan-annuel.ts";
 import type { Contexte } from "./contexte.ts";
 import type { ImpotDeSortie } from "./fiscalite/sortie.ts";
 import { CapitalDejaInvesti } from "./placements/capital-deja-investi.ts";
-import { Compte } from "./placements/compte.ts";
 import type { Placement } from "./placements/placement.ts";
 import { PortefeuillePersonnel } from "./placements/portefeuille-personnel.ts";
 import type { Pension } from "./social/pension.ts";
 import type { Strategie } from "./strategies/strategie.ts";
 import { Montant } from "./valeurs/montant.ts";
 import { RendementReel } from "./valeurs/rendement-reel.ts";
+import { Solde } from "./valeurs/solde.ts";
+import { Versement } from "./valeurs/versement.ts";
 
 /** Ce que devient le freelance, de la première année au bilan, s'il suit une stratégie. */
 export class Trajectoire {
   readonly strategie: Strategie;
-  readonly premiereAnnee: BilanAnnuel;
+  /** Le bilan moyen des années de travail, affiché et jugé. */
+  readonly bilanMoyen: BilanAnnuel;
   readonly pension: Pension | null;
   readonly impotDesGainsPersonnels: ImpotDeSortie;
   /** Le patrimoine net à la fin de chaque année, dans l'unité choisie. */
@@ -23,14 +25,15 @@ export class Trajectoire {
 
   constructor(strategie: Strategie, pension: Pension | null, contexte: Contexte) {
     this.strategie = strategie;
-    this.premiereAnnee = strategie.premiereAnnee();
+    const bilans = contexte.horizon.anneesTravaillees((annee) => strategie.bilan(annee));
+    this.bilanMoyen = BilanAnnuel.moyenne(bilans);
     this.pension = pension;
     this.impotDesGainsPersonnels = contexte.sortie.gains();
     this.#contexte = contexte;
     this.#rendementReel = new RendementReel(
       contexte.inflation.rendementReel(contexte.reglages.rendement),
     );
-    this.patrimoineNet = this.#additionne(this.#placements());
+    this.patrimoineNet = this.#additionne(this.#placements(bilans));
   }
 
   patrimoineALArret(): Montant {
@@ -77,28 +80,26 @@ export class Trajectoire {
     return !this.capitalPourArreter().depasse(this.patrimoineALArret());
   }
 
-  #placements(): Placement[] {
+  #placements(bilans: readonly BilanAnnuel[]): Placement[] {
     const { horizon, inflation, pfu, reglages } = this.#contexte;
     const { rendement } = reglages;
     const impotDesGains = this.impotDesGainsPersonnels;
-    const portefeuille = new PortefeuillePersonnel(
-      (annee) => this.strategie.epargnePersonnelle(annee),
-      {
-        horizon,
-        inflation,
-        rendement,
-        placeSurLePea: Montant.euros(reglages.placeSurLePea),
-        pfu,
-        impotDesGains,
-      },
-    );
+    const enSociete = this.strategie.argentEnSociete;
+    const soldes = bilans.map((bilan) => (enSociete ? bilan.soldeHorsSociete() : bilan.solde()));
+    const portefeuille = new PortefeuillePersonnel(Solde.enVersements(soldes), {
+      horizon,
+      inflation,
+      rendement,
+      placeSurLePea: Montant.euros(reglages.placeSurLePea),
+      pfu,
+      impotDesGains,
+    });
     const capital = new CapitalDejaInvesti({
-      capital: Montant.euros(reglages.capitalDejaInvesti),
+      capital: Versement.de(Montant.euros(reglages.capitalDejaInvesti)),
       rendement,
       impotDesGains,
       horizon,
     });
-    const enSociete = this.strategie.argentEnSociete;
     return enSociete ? [portefeuille, capital, enSociete.placement] : [portefeuille, capital];
   }
 
@@ -133,11 +134,10 @@ export function patrimoineSansPrelevements(contexte: Contexte): Montant {
   const epargne = activite.chiffreDAffaires
     .moins(activite.depenses())
     .moins(freelance.besoinAnnuel);
-  const compte = new Compte();
-  compte.verse(Montant.euros(reglages.capitalDejaInvesti));
-  for (const annee of horizon.annees()) {
-    compte.croit(reglages.rendement);
-    if (horizon.estTravaillee(annee)) compte.verse(inflation.indexe(epargne, annee));
-  }
-  return unite.depuisEurosCourants(compte.valeur(), horizon.duree);
+  const valeurs = horizon.parcours(Montant.euros(reglages.capitalDejaInvesti), (valeur, annee) =>
+    valeur
+      .fois(1 + reglages.rendement)
+      .plus(horizon.estTravaillee(annee) ? inflation.indexe(epargne, annee) : Montant.ZERO),
+  );
+  return unite.depuisEurosCourants(valeurs.at(-1) ?? Montant.ZERO, horizon.duree);
 }

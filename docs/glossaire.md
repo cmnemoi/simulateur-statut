@@ -19,7 +19,8 @@ Langage commun du simulateur. Le code, les tests et la spec emploient ces mots, 
 |---|---|---|
 | Activité | Ce que le freelance facture : TJM, jours, dépenses pro | `Activite` |
 | Bilan annuel | Répartition de chaque euro facturé la première année | `BilanAnnuel` |
-| Reste à investir | Ce qui reste du bilan après toutes les sorties | `resteAInvestir()` |
+| Solde | Ce qu'une année laisse, ou ce qui manque. Il ne sait pas effacer une perte | `Solde` |
+| Versement | Argent disponible à placer, jamais négatif | `Versement` |
 | Patrimoine net | Ce que le freelance garde s'il sort tout à un âge donné, impôts payés | `Trajectoire.patrimoineNet` |
 | Stratégie | Un statut, une façon de se payer et un placement | `Strategie` |
 | Micro | Micro-entreprise, limitée par un plafond de chiffre d'affaires | `plafondMicro` |

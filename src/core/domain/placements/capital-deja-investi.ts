@@ -1,18 +1,19 @@
 import type { ImpotDeSortie } from "../fiscalite/sortie.ts";
 import type { Horizon } from "../valeurs/horizon.ts";
 import type { Montant } from "../valeurs/montant.ts";
+import type { Versement } from "../valeurs/versement.ts";
 import { Compte } from "./compte.ts";
 import type { Placement } from "./placement.ts";
 
 /** Ce que le freelance possède au départ, sur un CTO : le même pour toutes les stratégies. */
 export class CapitalDejaInvesti implements Placement {
-  readonly #capital: Montant;
+  readonly #capital: Versement;
   readonly #rendement: number;
   readonly #impotDesGains: ImpotDeSortie;
   readonly #horizon: Horizon;
 
   constructor(placement: {
-    capital: Montant;
+    capital: Versement;
     rendement: number;
     impotDesGains: ImpotDeSortie;
     horizon: Horizon;
@@ -24,13 +25,10 @@ export class CapitalDejaInvesti implements Placement {
   }
 
   valeursNettes(): Montant[] {
-    const cto = new Compte();
-    cto.verse(this.#capital);
-    return this.#horizon.annees().map((annee) => {
-      cto.croit(this.#rendement);
-      return cto
-        .valeur()
-        .moins(this.#impotDesGains.sur(cto.gains(), this.#horizon.ageEnFin(annee)));
-    });
+    return this.#horizon
+      .parcours(Compte.ouvertAvec(this.#capital), (cto) => cto.apresUnAn(this.#rendement))
+      .map((cto, index) =>
+        cto.valeur.moins(this.#impotDesGains.sur(cto.gains(), this.#horizon.ageEnFin(index + 1))),
+      );
   }
 }

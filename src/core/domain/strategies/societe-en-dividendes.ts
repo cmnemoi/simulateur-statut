@@ -51,7 +51,7 @@ export class SasuEnDividendes implements Strategie {
     this.#droitsAPension = sasu.droitsAPension;
   }
 
-  premiereAnnee(): BilanAnnuel {
+  bilan(): BilanAnnuel {
     const dividendes = this.#societe.versement(1);
     const impotSurDividendes = this.#pfu.impotSeul(dividendes);
     const dividendesNets = dividendes.moins(this.#pfu.surDividendes(dividendes));
@@ -81,10 +81,6 @@ export class SasuEnDividendes implements Strategie {
       vie: this.#freelance.besoinAnnuel,
       loyerDuBureau: this.#bureau.loyerAnnuel,
     });
-  }
-
-  epargnePersonnelle(): Montant {
-    return this.premiereAnnee().resteAInvestir();
   }
 
   droitsAPension(): readonly (readonly RevenuCotise[])[] {

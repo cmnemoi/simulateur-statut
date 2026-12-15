@@ -1,4 +1,5 @@
 import { Montant } from "./valeurs/montant.ts";
+import { Solde } from "./valeurs/solde.ts";
 
 export type Frais = "comptable" | "micro" | "gestionDuPortage";
 export type Charge = "chiffreDAffaires" | "remuneration" | "dividendes" | "taxePuma";
@@ -60,8 +61,41 @@ export class BilanAnnuel {
     this.holding = repartition.holding ?? null;
   }
 
-  /** Négatif si l'année coûte plus qu'elle ne rapporte, où que soit la perte. @spec bilan::ne-cache-aucune-perte */
-  resteAInvestir(): Montant {
+  /** Le bilan moyen de plusieurs années d'une même stratégie. */
+  static moyenne(bilans: readonly [BilanAnnuel, ...BilanAnnuel[]]): BilanAnnuel {
+    const [modele] = bilans;
+    const moyenne = (lit: (bilan: BilanAnnuel) => Montant) =>
+      Montant.somme(bilans.map(lit)).divisePar(bilans.length);
+    const postes = <Nature extends string>(lit: (bilan: BilanAnnuel) => readonly Poste<Nature>[]) =>
+      lit(modele).map(({ nature }) => ({
+        nature,
+        montant: moyenne((bilan) => totalDe(lit(bilan).filter((poste) => poste.nature === nature))),
+      }));
+    const deLaHolding = (lit: (holding: PassageParLaHolding) => Montant) =>
+      moyenne(({ holding }) => (holding ? lit(holding) : Montant.ZERO));
+    return new BilanAnnuel({
+      chiffreDAffaires: moyenne((bilan) => bilan.chiffreDAffaires),
+      netApresImpot: moyenne((bilan) => bilan.netApresImpot),
+      depenses: moyenne((bilan) => bilan.depenses),
+      frais: postes((bilan) => bilan.frais),
+      cotisations: postes((bilan) => bilan.cotisations),
+      impots: postes((bilan) => bilan.impots),
+      dons: moyenne((bilan) => bilan.dons),
+      vie: moyenne((bilan) => bilan.vie),
+      loyerDuBureau: moyenne((bilan) => bilan.loyerDuBureau),
+      ...(modele.holding && {
+        holding: {
+          dividendes: deLaHolding((holding) => holding.dividendes),
+          frais: deLaHolding((holding) => holding.frais),
+          impot: deLaHolding((holding) => holding.impot),
+          evitentDesCotisations: modele.holding.evitentDesCotisations,
+        },
+      }),
+    });
+  }
+
+  /** Ce qui reste à investir, ou ce qui manque, où que soit la perte. */
+  solde(): Solde {
     const sorties = [
       this.depenses,
       totalDe(this.frais),
@@ -72,36 +106,18 @@ export class BilanAnnuel {
       this.holding?.frais ?? Montant.ZERO,
       this.holding?.impot ?? Montant.ZERO,
     ];
-    return this.chiffreDAffaires.moins(Montant.somme(sorties));
+    return new Solde(this.chiffreDAffaires, Montant.somme(sorties));
+  }
+
+  /** Quand le reste est placé en société, seul le loyer du bureau, une fois imposé, arrive chez le freelance. */
+  soldeHorsSociete(): Solde {
+    const impotSurLeLoyer = totalDe(this.impots.filter(({ nature }) => nature === "loyer"));
+    return this.solde().limiteA(this.loyerDuBureau.moins(impotSurLeLoyer));
   }
 
   /** @spec classement::signale-le-deficit */
   estEnDeficit(): boolean {
-    return !this.resteAInvestir().depasse(UN_CENTIME);
-  }
-
-  /** Une année moyenne, quand cette part des années ressemble à l'autre bilan. */
-  melangeAvec(autre: BilanAnnuel, partDeLAutre: number): BilanAnnuel {
-    const moyenne = (ici: Montant, ailleurs: Montant) =>
-      ici.fois(1 - partDeLAutre).plus(ailleurs.fois(partDeLAutre));
-    const postes = <Nature extends string>(
-      ici: readonly Poste<Nature>[],
-      ailleurs: readonly Poste<Nature>[],
-    ) =>
-      ici.map(({ nature, montant }) => ({
-        nature,
-        montant: moyenne(montant, totalDe(ailleurs.filter((poste) => poste.nature === nature))),
-      }));
-    return new BilanAnnuel({
-      chiffreDAffaires: moyenne(this.chiffreDAffaires, autre.chiffreDAffaires),
-      netApresImpot: moyenne(this.netApresImpot, autre.netApresImpot),
-      depenses: moyenne(this.depenses, autre.depenses),
-      frais: postes(this.frais, autre.frais),
-      cotisations: postes(this.cotisations, autre.cotisations),
-      impots: postes(this.impots, autre.impots),
-      dons: moyenne(this.dons, autre.dons),
-      vie: moyenne(this.vie, autre.vie),
-    });
+    return !this.solde().depasse(UN_CENTIME);
   }
 }
 

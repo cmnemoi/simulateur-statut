@@ -180,7 +180,7 @@ function strategieClassee(
   trajectoire: Trajectoire,
   place: { rang: number; premier: Montant; details: LigneDeDetail[]; contexte: Contexte },
 ): StrategieClassee {
-  const { premiereAnnee: bilan, strategie } = trajectoire;
+  const { bilanMoyen: bilan, strategie } = trajectoire;
   const { activite, reglages } = place.contexte;
   const patrimoineFinal = trajectoire.patrimoineFinal();
   return {
@@ -190,7 +190,7 @@ function strategieClassee(
     description: descriptionDe(strategie.cle, activite, reglages),
     deficit: bilan.estEnDeficit(),
     risk: strategie.estContestable ? "Contestable par l'administration" : "",
-    investedPerYear: bilan.resteAInvestir().auMoins(Montant.ZERO).enEuros(),
+    investedPerYear: Math.max(0, bilan.solde().enEuros()),
     pension: reglages.pensionComptee ? pensionDuRapport(trajectoire) : null,
     retirementNeed: trajectoire.capitalPourArreter().enEuros(),
     investedIsAverage: strategie.cle === "micro",

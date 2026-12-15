@@ -39,7 +39,7 @@ export class MicroEtPortage implements Strategie {
     this.#tauxDeGestion = montage.tauxDeGestion;
   }
 
-  premiereAnnee(): BilanAnnuel {
+  bilan(): BilanAnnuel {
     const { chiffreDAffaires, chiffreDAffairesSousLePlafond: enMicro } = this.#activite;
     const enPortage = chiffreDAffaires.moins(enMicro);
     const fraisDeGestion = enPortage.fois(this.#tauxDeGestion);
@@ -74,10 +74,6 @@ export class MicroEtPortage implements Strategie {
       }),
       vie: this.#freelance.besoinAnnuel,
     });
-  }
-
-  epargnePersonnelle(): Montant {
-    return this.premiereAnnee().resteAInvestir();
   }
 
   droitsAPension(): readonly (readonly RevenuCotise[])[] {

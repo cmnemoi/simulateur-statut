@@ -4,7 +4,6 @@ import type { Loi } from "../fiscalite/loi.ts";
 import type { Freelance } from "../freelance.ts";
 import type { Cotisations } from "../social/cotisations.ts";
 import type { RevenuCotise } from "../social/taux-de-cotisations.ts";
-import type { Horizon } from "../valeurs/horizon.ts";
 import { Montant } from "../valeurs/montant.ts";
 import type { Strategie } from "./strategie.ts";
 
@@ -22,7 +21,6 @@ export class Micro implements Strategie {
   readonly #cotisations: Cotisations;
   readonly #regles: Loi["micro"];
   readonly #frais: Montant;
-  readonly #horizon: Horizon;
 
   constructor(micro: {
     activite: Activite;
@@ -30,30 +28,18 @@ export class Micro implements Strategie {
     cotisations: Cotisations;
     regles: Loi["micro"];
     frais: Montant;
-    horizon: Horizon;
   }) {
     this.#activite = micro.activite;
     this.#freelance = micro.freelance;
     this.#cotisations = micro.cotisations;
     this.#regles = micro.regles;
     this.#frais = micro.frais;
-    this.#horizon = micro.horizon;
   }
 
-  premiereAnnee(): BilanAnnuel {
-    const annees = this.#horizon.anneesDeTravail;
-    const anneesBasses = Array.from({ length: annees }, (_, index) => index + 1).filter((annee) =>
-      this.#estBasse(annee),
-    );
-    return this.#anneePleine().melangeAvec(this.#anneeBasse(), anneesBasses.length / annees);
-  }
-
-  /** @spec micro::met-de-cote-pour-l-annee-basse */
-  epargnePersonnelle(annee: number): Montant {
-    const reserve = this.#anneeBasse().resteAInvestir().auPlus(Montant.ZERO);
-    if (this.#estBasse(annee)) return this.#anneeBasse().resteAInvestir().moins(reserve);
-    const epargne = this.#anneePleine().resteAInvestir();
-    return this.#estBasse(annee + 1) ? epargne.plus(reserve) : epargne;
+  bilan(annee: number): BilanAnnuel {
+    return this.#estBasse(annee)
+      ? this.#bilanPour(this.#activite.chiffreDAffairesSousLePlafond)
+      : this.#bilanPour(this.#activite.chiffreDAffaires);
   }
 
   droitsAPension(): readonly (readonly RevenuCotise[])[] {
@@ -63,19 +49,7 @@ export class Micro implements Strategie {
   }
 
   #estBasse(annee: number): boolean {
-    return (
-      this.#activite.depasseLePlafondMicro() &&
-      annee % 2 === 0 &&
-      this.#horizon.estTravaillee(annee)
-    );
-  }
-
-  #anneePleine(): BilanAnnuel {
-    return this.#bilanPour(this.#activite.chiffreDAffaires);
-  }
-
-  #anneeBasse(): BilanAnnuel {
-    return this.#bilanPour(this.#activite.chiffreDAffairesSousLePlafond);
+    return this.#activite.depasseLePlafondMicro() && annee % 2 === 0;
   }
 
   #bilanPour(chiffreDAffaires: Montant): BilanAnnuel {

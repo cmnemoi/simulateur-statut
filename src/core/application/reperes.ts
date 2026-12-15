@@ -1,14 +1,14 @@
-import { LIBELLES, type LigneDeDetail } from "./rapport.ts";
+import type { CleDeLigne, LigneDeDetail } from "./rapport.ts";
 
 /** Les lignes qu'on peut juger : pour chacune, le bon côté de la comparaison. */
-const SENS: Partial<Record<string, "haut" | "bas">> = {
-  [LIBELLES.investi]: "haut",
-  [LIBELLES.pension]: "haut",
-  [LIBELLES.reste]: "haut",
-  [LIBELLES.coutTotal]: "bas",
-  [LIBELLES.frais]: "bas",
-  [LIBELLES.cotisations]: "bas",
-  [LIBELLES.impots]: "bas",
+const SENS: Partial<Record<CleDeLigne, "haut" | "bas">> = {
+  invested: "haut",
+  pension: "haut",
+  remainder: "haut",
+  totalCost: "bas",
+  fees: "bas",
+  contributions: "bas",
+  taxes: "bas",
 };
 const ECART_VISIBLE = 1;
 
@@ -16,11 +16,11 @@ const ECART_VISIBLE = 1;
 export function avecReperes(detailsParStrategie: readonly LigneDeDetail[][]): LigneDeDetail[][] {
   return detailsParStrategie.map((lignes) =>
     lignes.map((ligne) => {
-      const sens = SENS[ligne.label];
+      const sens = SENS[ligne.key];
       const valeur = valeurComparable(ligne);
       if (!sens || valeur === null) return ligne;
       const valeurs = detailsParStrategie.flatMap((autres) => {
-        const jumelle = autres.find((autre) => autre.label === ligne.label);
+        const jumelle = autres.find((autre) => autre.key === ligne.key);
         return jumelle ? [valeurComparable(jumelle) ?? valeur] : [];
       });
       const plusBas = Math.min(...valeurs);

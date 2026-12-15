@@ -38,12 +38,12 @@ export class CatalogueDeStrategies {
   }
 
   #sansSociete(): Strategie[] {
-    const { reglages, loi, activite, freelance, cotisations, horizon, bureau } = this.#contexte;
+    const { reglages, loi, activite, freelance, cotisations, bureau } = this.#contexte;
     const fraisDeMicro = Montant.euros(reglages.fraisDeMicro);
     const tauxDeGestion = reglages.fraisDeGestionDuPortage;
     const commun = { activite, freelance, cotisations };
     return [
-      new Micro({ ...commun, regles: loi.micro, frais: fraisDeMicro, horizon }),
+      new Micro({ ...commun, regles: loi.micro, frais: fraisDeMicro }),
       new EurlToutEnRemuneration({ ...commun, fraisDeComptable: this.#fraisDeComptable, bureau }),
       new Portage({ ...commun, tauxDeGestion }),
       new MicroEtPortage({ ...commun, regles: loi.micro, fraisDeMicro, tauxDeGestion }),

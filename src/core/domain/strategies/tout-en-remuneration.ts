@@ -32,7 +32,7 @@ export class EurlToutEnRemuneration implements Strategie {
     this.#bureau = eurl.bureau;
   }
 
-  premiereAnnee(): BilanAnnuel {
+  bilan(): BilanAnnuel {
     const depenses = this.#activite.depenses();
     const frais: Poste<Frais> = { nature: "comptable", montant: this.#fraisDeComptable };
     const { loyerAnnuel } = this.#bureau;
@@ -57,10 +57,6 @@ export class EurlToutEnRemuneration implements Strategie {
       vie: this.#freelance.besoinAnnuel,
       loyerDuBureau: loyerAnnuel,
     });
-  }
-
-  epargnePersonnelle(): Montant {
-    return this.premiereAnnee().resteAInvestir();
   }
 
   droitsAPension(): readonly (readonly RevenuCotise[])[] {
@@ -90,7 +86,7 @@ export class Portage implements Strategie {
     this.#tauxDeGestion = portage.tauxDeGestion;
   }
 
-  premiereAnnee(): BilanAnnuel {
+  bilan(): BilanAnnuel {
     const { chiffreDAffaires, depensesPro } = this.#activite;
     const fraisDeGestion = chiffreDAffaires.fois(this.#tauxDeGestion);
     const disponible = chiffreDAffaires.moins(fraisDeGestion).moins(depensesPro);
@@ -105,10 +101,6 @@ export class Portage implements Strategie {
       dons: remuneration.don,
       vie: this.#freelance.besoinAnnuel,
     });
-  }
-
-  epargnePersonnelle(): Montant {
-    return this.premiereAnnee().resteAInvestir();
   }
 
   droitsAPension(): readonly (readonly RevenuCotise[])[] {

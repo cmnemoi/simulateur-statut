@@ -1,5 +1,6 @@
 import type { Comparaison, Paire } from "../../core/application/comparaison.ts";
 import {
+  type CleDeLigne,
   LIBELLES,
   type LigneDeDetail,
   type Rapport,
@@ -11,13 +12,8 @@ import { ancetreClique, type Gabarit } from "./dom.ts";
 
 const ABSENTE = "—";
 const ECART_NEGLIGEABLE = 0.005;
-const MOINS_C_EST_MIEUX = new Set<string>([
-  LIBELLES.depenses,
-  LIBELLES.frais,
-  LIBELLES.cotisations,
-  LIBELLES.impots,
-]);
-const SANS_JUGEMENT = new Set<string>([LIBELLES.chiffreDAffaires, LIBELLES.dons, LIBELLES.vie]);
+const MOINS_C_EST_MIEUX = new Set<CleDeLigne>(["expenses", "fees", "contributions", "taxes"]);
+const SANS_JUGEMENT = new Set<CleDeLigne>(["revenue", "donations", "living"]);
 const PIED =
   "« Net pour toi » : ce que tu toucherais en retirant ce que tu as investi, sans les gains. En société, l'IS taxe les gains chaque année ; en PEA ou en CTO perso, seulement à la vente. Le classement en tient compte.";
 
@@ -80,7 +76,7 @@ function corpsDe(paire: Paire, ageDuBilan: number): string {
   const repartition = paire.premiere.details
     .filter(({ group }) => group === "flow")
     .flatMap((ligne) => {
-      const jumelle = ligneDe(paire.seconde, ligne.label);
+      const jumelle = paire.seconde.details.find(({ key }) => key === ligne.key);
       return jumelle ? [lignesComparees(paire, ligne, jumelle)] : [];
     });
   return [...repartition, ...bilanDeLaPaire(paire, ageDuBilan)].join("");
@@ -92,19 +88,19 @@ function lignesComparees(paire: Paire, ligne: LigneDeDetail, jumelle: LigneDeDet
     const classes = reperes([montantDe(ligne), montantDe(jumelle)], "haut");
     return passageParLaHolding(paire) + rangee("Investi", textes, { classes, rangee: "tot sp" });
   }
-  const classes: DeuxTextes = SANS_JUGEMENT.has(ligne.label)
+  const classes: DeuxTextes = SANS_JUGEMENT.has(ligne.key)
     ? ["", ""]
     : reperes(
         [montantDe(ligne), montantDe(jumelle)],
-        MOINS_C_EST_MIEUX.has(ligne.label) ? "bas" : "haut",
+        MOINS_C_EST_MIEUX.has(ligne.key) ? "bas" : "haut",
       );
-  return rangee(ligne.label, textes, { classes }) + sousLignes(paire, ligne.label);
+  return rangee(ligne.label, textes, { classes }) + sousLignes(paire, ligne.key);
 }
 
 /** Les sous-lignes n'apprennent rien si chaque total n'a qu'une seule origine. */
-function sousLignes({ premiere, seconde }: Paire, total: string): string {
+function sousLignes({ premiere, seconde }: Paire, total: CleDeLigne): string {
   const deCeTotal = ({ details }: StrategieClassee) =>
-    details.filter(({ parent }) => parent === total);
+    details.filter((ligne) => ligne.group === "sub" && ligne.parentKey === total);
   const [unes, autres] = [deCeTotal(premiere), deCeTotal(seconde)];
   if (unes.length <= 1 && autres.length <= 1) return "";
   return rangeesDe(unes, autres, "subr");
@@ -116,14 +112,14 @@ function passageParLaHolding({ premiere, seconde }: Paire): string {
   const [unes, autres] = [deLaHolding(premiere), deLaHolding(seconde)];
   if (unes.length === 0 && autres.length === 0) return "";
   const avantHolding = (strategie: StrategieClassee) => {
-    const dividendes = ligneDe(strategie, LIBELLES.dividendesALaHolding);
-    return dividendes ? montantDe(dividendes) : strategie.investedPerYear;
+    const dividendes = strategie.details.find((ligne) => ligne.key === "holdingDividends");
+    return dividendes ? dividendes.value : strategie.investedPerYear;
   };
   const dividendes: DeuxTextes = [
-    texteDe(unes, LIBELLES.dividendesALaHolding),
-    texteDe(autres, LIBELLES.dividendesALaHolding),
+    texteDe(unes, "holdingDividends"),
+    texteDe(autres, "holdingDividends"),
   ];
-  const estUneDepense = ({ label }: LigneDeDetail) => label !== LIBELLES.dividendesALaHolding;
+  const estUneDepense = ({ key }: LigneDeDetail) => key !== "holdingDividends";
   return (
     rangee(
       "Reste après charges, impôts et dons",
@@ -136,9 +132,9 @@ function passageParLaHolding({ premiere, seconde }: Paire): string {
 }
 
 function bilanDeLaPaire({ premiere, seconde }: Paire, ageDuBilan: number): string[] {
-  const textes = (libelle: string): DeuxTextes => [
-    texteDe(premiere.details, libelle),
-    texteDe(seconde.details, libelle),
+  const textes = (cle: CleDeLigne): DeuxTextes => [
+    texteDe(premiere.details, cle),
+    texteDe(seconde.details, cle),
   ];
   const nets: DeuxMontants = [netSansGains(premiere), netSansGains(seconde)];
   const finals: DeuxMontants = [premiere.finalNet, seconde.finalNet];
@@ -147,8 +143,8 @@ function bilanDeLaPaire({ premiere, seconde }: Paire, ageDuBilan: number): strin
   const gagnante = nets[0] > nets[1] ? premiere : seconde;
   const texteDeLEcart = ecart < 1 ? "aucun" : `+${enEuros(ecart)} pour ${gagnante.name}`;
   return [
-    rangee(LIBELLES.support, textes(LIBELLES.support), { classes: ["tx", "tx"] }),
-    rangee(LIBELLES.impotDeSortie, textes(LIBELLES.impotDeSortie), { classes: ["tx", "tx"] }),
+    rangee(LIBELLES.placement, textes("placement"), { classes: ["tx", "tx"] }),
+    rangee(LIBELLES.exitTax, textes("exitTax"), { classes: ["tx", "tx"] }),
     rangee("Net pour toi, hors gains", [enEuros(nets[0]), enEuros(nets[1])], {
       classes: reperes(nets, "haut"),
       rangee: "tot sp",
@@ -169,22 +165,29 @@ function bilanDeLaPaire({ premiere, seconde }: Paire, ageDuBilan: number): strin
 
 /** Ce que le freelance toucherait en retirant tout de suite ce qu'il vient d'investir. */
 function netSansGains(strategie: StrategieClassee): number {
-  const sortie = ligneDe(strategie, LIBELLES.impotDeSortie);
-  const tauxDeSortie = sortie?.kind === "exitAll" ? sortie.value : 0;
+  const sortie = chiffreCle(strategie, "exitTax");
+  const tauxDeSortie = sortie.kind === "exitAll" ? sortie.value : 0;
   return strategie.investedPerYear * (1 - tauxDeSortie);
 }
 
 function coutTotal(strategie: StrategieClassee): number {
-  const ligne = ligneDe(strategie, LIBELLES.coutTotal);
-  return ligne?.kind === "costShare" ? ligne.value.cost : 0;
+  return chiffreCle(strategie, "totalCost").value.cost;
 }
 
-function ligneDe({ details }: StrategieClassee, libelle: string): LigneDeDetail | undefined {
-  return details.find(({ label }) => label === libelle);
+/** Une ligne présente dans tous les rapports, avec le type de valeur de sa clé. */
+function chiffreCle<Cle extends "totalCost" | "exitTax">(
+  { details, name }: StrategieClassee,
+  cle: Cle,
+): Extract<LigneDeDetail, { key: Cle }> {
+  const trouvee = details.find(
+    (ligne): ligne is Extract<LigneDeDetail, { key: Cle }> => ligne.key === cle,
+  );
+  if (!trouvee) throw new Error(`Ligne absente du rapport : ${cle}, ${name}`);
+  return trouvee;
 }
 
-function texteDe(lignes: readonly LigneDeDetail[], libelle: string): string {
-  const ligne = lignes.find(({ label }) => label === libelle);
+function texteDe(lignes: readonly LigneDeDetail[], cle: CleDeLigne): string {
+  const ligne = lignes.find(({ key }) => key === cle);
   return ligne ? afficheLigne(ligne) : ABSENTE;
 }
 
@@ -208,10 +211,10 @@ function rangeesDe(
   autres: readonly LigneDeDetail[],
   classe = "",
 ): string {
-  const libelles = new Set([...unes, ...autres].map(({ label }) => label));
-  return [...libelles]
-    .map((libelle) =>
-      rangee(libelle, [texteDe(unes, libelle), texteDe(autres, libelle)], { rangee: classe }),
+  const cles = new Set([...unes, ...autres].map(({ key }) => key));
+  return [...cles]
+    .map((cle) =>
+      rangee(LIBELLES[cle], [texteDe(unes, cle), texteDe(autres, cle)], { rangee: classe }),
     )
     .join("");
 }

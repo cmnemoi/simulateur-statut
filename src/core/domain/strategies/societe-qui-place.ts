@@ -47,7 +47,7 @@ export class SocieteQuiPlace implements Strategie {
     this.#droitsAPension = montage.droitsAPension;
   }
 
-  premiereAnnee(): BilanAnnuel {
+  bilan(): BilanAnnuel {
     const salaire = this.#remuneration;
     return new BilanAnnuel({
       chiffreDAffaires: this.#activite.chiffreDAffaires,
@@ -58,7 +58,7 @@ export class SocieteQuiPlace implements Strategie {
       impots: [
         { nature: "revenu", montant: salaire.impot },
         { nature: "societe", montant: this.#societe.impotDejaPaye(1) },
-        { nature: "loyer", montant: this.#impotSurLeLoyer() },
+        { nature: "loyer", montant: this.#bureau.impotSurLeLoyer(salaire.revenuImposable) },
       ],
       dons: salaire.don.plus(this.#societe.coutDuDon(1)),
       vie: this.#freelance.besoinAnnuel,
@@ -67,17 +67,7 @@ export class SocieteQuiPlace implements Strategie {
     });
   }
 
-  /** Le loyer du bureau, moins ce qui manque à la société ou à sa holding. @spec bilan::ne-cache-aucune-perte */
-  epargnePersonnelle(): Montant {
-    const loyerNet = this.#bureau.loyerAnnuel.moins(this.#impotSurLeLoyer());
-    return this.premiereAnnee().resteAInvestir().auPlus(loyerNet);
-  }
-
   droitsAPension(): readonly (readonly RevenuCotise[])[] {
     return [this.#droitsAPension];
-  }
-
-  #impotSurLeLoyer(): Montant {
-    return this.#bureau.impotSurLeLoyer(this.#remuneration.revenuImposable);
   }
 }

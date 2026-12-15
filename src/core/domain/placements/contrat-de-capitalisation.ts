@@ -6,6 +6,24 @@ import type { Horizon } from "../valeurs/horizon.ts";
 import { Montant } from "../valeurs/montant.ts";
 import type { Placement } from "./placement.ts";
 
+interface EtatDuContrat {
+  readonly valeur: Montant;
+  readonly baseForfaitaire: Montant;
+  readonly versements: Montant;
+  readonly retraits: Montant;
+  readonly gainsDejaTaxes: Montant;
+  readonly deficitReporte: Montant;
+}
+
+const CONTRAT_VIDE: EtatDuContrat = {
+  valeur: Montant.ZERO,
+  baseForfaitaire: Montant.ZERO,
+  versements: Montant.ZERO,
+  retraits: Montant.ZERO,
+  gainsDejaTaxes: Montant.ZERO,
+  deficitReporte: Montant.ZERO,
+};
+
 /** L'IS taxe chaque année un gain forfaitaire, puis le reste du gain à la sortie. */
 export class ContratDeCapitalisation implements Placement {
   readonly #porteur: PorteurDeTitres;
@@ -32,40 +50,39 @@ export class ContratDeCapitalisation implements Placement {
   }
 
   valeursNettes(): Montant[] {
-    let valeur = Montant.ZERO;
-    let baseForfaitaire = Montant.ZERO;
-    let versements = Montant.ZERO;
-    let retraits = Montant.ZERO;
-    let gainsDejaTaxes = Montant.ZERO;
-    let deficitReporte = Montant.ZERO;
+    return this.#horizon
+      .parcours(CONTRAT_VIDE, (contrat, annee) => this.#apresUnAn(contrat, annee))
+      .map((contrat, index) => {
+        const retirable = contrat.valeur.auDelaDe(this.#impot.sur(gainsRestantATaxer(contrat)));
+        return retirable.moins(
+          this.#impotDeSortie.sur(retirable, this.#horizon.ageEnFin(index + 1)),
+        );
+      });
+  }
 
-    return this.#horizon.annees().map((annee) => {
-      valeur = valeur.fois(1 + this.#rendementNetDeFrais);
-      const gainForfaitaire = baseForfaitaire.fois(this.#regles.tauxDuGainForfaitaire);
-      baseForfaitaire = baseForfaitaire.plus(gainForfaitaire);
-      gainsDejaTaxes = gainsDejaTaxes.plus(gainForfaitaire);
+  #apresUnAn(contrat: EtatDuContrat, annee: number): EtatDuContrat {
+    const gainForfaitaire = contrat.baseForfaitaire.fois(this.#regles.tauxDuGainForfaitaire);
+    const frais = this.#porteur.frais(annee);
+    const resultat = gainForfaitaire.moins(frais).plus(contrat.deficitReporte);
+    const retrait = this.#impotDu(resultat, annee).plus(frais);
+    const versement = this.#porteur.versement(annee);
 
-      const resultat = gainForfaitaire.moins(this.#porteur.frais(annee)).plus(deficitReporte);
-      deficitReporte = resultat.auPlus(Montant.ZERO);
-      const retrait = this.#impotDu(resultat, annee).plus(this.#porteur.frais(annee));
-      if (valeur.depasse(Montant.ZERO))
-        baseForfaitaire = baseForfaitaire.fois(Math.max(0, 1 - retrait.rapporteA(valeur)));
-      valeur = valeur.moins(retrait);
-      retraits = retraits.plus(retrait);
-
-      const versement = this.#porteur.versement(annee);
-      valeur = valeur.plus(versement);
-      baseForfaitaire = baseForfaitaire.plus(versement);
-      versements = versements.plus(versement);
-
-      const gainsRestantATaxer = valeur
-        .plus(retraits)
-        .moins(versements)
-        .moins(gainsDejaTaxes)
-        .plus(deficitReporte);
-      const retirable = valeur.auDelaDe(this.#impot.sur(gainsRestantATaxer));
-      return retirable.moins(this.#impotDeSortie.sur(retirable, this.#horizon.ageEnFin(annee)));
-    });
+    const valeurAvantRetrait = contrat.valeur.fois(1 + this.#rendementNetDeFrais);
+    // un retrait réduit la base forfaitaire dans la même proportion que le contrat
+    const partGardee = valeurAvantRetrait.depasse(Montant.ZERO)
+      ? Math.max(0, 1 - retrait.rapporteA(valeurAvantRetrait))
+      : 1;
+    return {
+      valeur: valeurAvantRetrait.moins(retrait).plus(versement),
+      baseForfaitaire: contrat.baseForfaitaire
+        .plus(gainForfaitaire)
+        .fois(partGardee)
+        .plus(versement),
+      versements: contrat.versements.plus(versement),
+      retraits: contrat.retraits.plus(retrait),
+      gainsDejaTaxes: contrat.gainsDejaTaxes.plus(gainForfaitaire),
+      deficitReporte: resultat.auPlus(Montant.ZERO),
+    };
   }
 
   #impotDu(resultatDuContrat: Montant, annee: number): Montant {
@@ -74,4 +91,12 @@ export class ContratDeCapitalisation implements Placement {
       .plus(resultatDuContrat.auMoins(Montant.ZERO));
     return this.#impot.sur(resultat).moins(this.#porteur.impotDejaPaye(annee));
   }
+}
+
+function gainsRestantATaxer(contrat: EtatDuContrat): Montant {
+  return contrat.valeur
+    .plus(contrat.retraits)
+    .moins(contrat.versements)
+    .moins(contrat.gainsDejaTaxes)
+    .plus(contrat.deficitReporte);
 }
