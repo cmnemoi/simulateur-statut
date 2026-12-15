@@ -1,6 +1,6 @@
 {
   "name": "simulateur-statut",
-  "version": "0.1.1",
+  "version": "0.2.0",
   "description": "Micro, EURL ou SASU : simulateur pour freelances, en Web Component. Les règles viennent de paquets officiels aux versions épinglées.",
   "homepage": "https://cmnemoi.com/simulateur",
   "license": "Apache-2.0",
