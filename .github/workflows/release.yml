@@ -1,0 +1,40 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    name: Tester, versionner et publier
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+          cache: npm
+      - run: npm ci
+      # Le paquet est construit et testé avant de créer la release : jamais de release sans fichier.
+      - name: Construire le paquet
+        run: npm pack
+
+      # Tient à jour une PR de release ; la fusionner crée le tag et la release.
+      - uses: googleapis/release-please-action@v5
+        id: release
+
+      - name: Attacher le paquet à la release
+        if: ${{ steps.release.outputs.release_created }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.release.outputs.tag_name }}
+        run: gh release upload "$TAG" simulateur-statut-*.tgz

@@ -44,3 +44,7 @@ npm run build   # extrait les règles, les teste, puis écrit dist/
 3. Changer `DATE` dans `scripts/extract-law.mjs` pour une nouvelle année.
 4. Relire `src/widget/notes.html` : des montants y sont écrits en toutes lettres.
 5. `npm run build`
+
+## Publier une version
+
+Les versions sont gérées par [release-please](https://github.com/googleapis/release-please) à partir des messages de commit : `fix:` et `feat:`, avec `!` pour une rupture de compatibilité. À chaque push sur `main`, il met à jour une PR de release. La fusionner crée le tag, le changelog et la release GitHub, avec le paquet `.tgz` attaché.
