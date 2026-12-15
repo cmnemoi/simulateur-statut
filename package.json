@@ -1,0 +1,23 @@
+{
+  "name": "simulateur-statut",
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Micro, EURL ou SASU : simulateur pour freelances, en Web Component. Les règles viennent de paquets officiels aux versions épinglées.",
+  "author": "Charles-Meldhine Madi Mnemoi",
+  "license": "UNLICENSED",
+  "exports": "./dist/simulateur-statut.js",
+  "files": ["dist"],
+  "scripts": {
+    "law": "node scripts/extract-law.mjs",
+    "test": "node scripts/check-law.mjs && node --test",
+    "build": "npm run law && npm test && node scripts/build.mjs",
+    "dev": "npm run build && python3 -m http.server 4330 --directory dist",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "esbuild": "0.24.2",
+    "jspdf": "4.2.1",
+    "modele-social": "11.1.0",
+    "publicodes": "1.10.4"
+  }
+}
