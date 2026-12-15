@@ -4,9 +4,11 @@
   "type": "module",
   "description": "Micro, EURL ou SASU : simulateur pour freelances, en Web Component. Les règles viennent de paquets officiels aux versions épinglées.",
   "author": "Charles-Meldhine Madi Mnemoi",
-  "license": "UNLICENSED",
+  "license": "Apache-2.0",
   "exports": "./dist/simulateur-statut.js",
-  "files": ["dist"],
+  "files": [
+    "dist"
+  ],
   "scripts": {
     "law": "node scripts/extract-law.mjs",
     "test": "node scripts/check-law.mjs && node --test",
@@ -19,5 +21,10 @@
     "jspdf": "4.2.1",
     "modele-social": "11.1.0",
     "publicodes": "1.10.4"
-  }
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cmnemoi/simulateur-statut.git"
+  },
+  "homepage": "https://cmnemoi.com/simulateur"
 }
