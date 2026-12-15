@@ -4,6 +4,10 @@ Micro, EURL ou SASU : combien il te reste à la fin. Un Web Component, `<simulat
 
 ## Utiliser
 
+```sh
+npm install --save-exact simulateur-statut
+```
+
 ```html
 <simulateur-statut></simulateur-statut>
 <script type="module">import 'simulateur-statut'</script>
@@ -65,4 +69,4 @@ Pour ajouter une stratégie : écrire sa classe dans `domain/strategies/`, l'ins
 
 ## Publier une version
 
-Les versions sont gérées par [release-please](https://github.com/googleapis/release-please) à partir des messages de commit : `fix:` et `feat:`, avec `!` pour une rupture de compatibilité. Quand la CI de `main` réussit, il met à jour une PR de release. La fusionner crée le tag, le changelog et la release GitHub, avec le paquet `.tgz` attaché.
+Les versions sont gérées par [release-please](https://github.com/googleapis/release-please) à partir des messages de commit : `fix:` et `feat:`, avec `!` pour une rupture de compatibilité. Quand la CI de `main` réussit, il met à jour une PR de release. La fusionner crée le tag, le changelog et la release GitHub, avec le paquet `.tgz` attaché, puis publie ce même paquet sur [npm](https://www.npmjs.com/package/simulateur-statut).
