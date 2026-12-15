@@ -1,7 +1,10 @@
 name: Release
 
+# Ne teste rien : démarre seulement quand la CI de main a réussi.
 on:
-  push:
+  workflow_run:
+    workflows: [CI]
+    types: [completed]
     branches: [main]
 
 permissions:
@@ -15,26 +18,40 @@ concurrency:
 
 jobs:
   release:
-    name: Tester, versionner et publier
+    name: Versionner et publier
+    if: ${{ github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
-        with:
-          node-version: 26
-          cache: npm
-      - run: npm ci
-      # Le paquet est construit et testé avant de créer la release : jamais de release sans fichier.
-      - name: Construire le paquet
-        run: npm pack
+      # release-please lit la tête de main. Si main a avancé, la CI du commit suivant prend le relais.
+      - name: Vérifier que le commit testé est la tête de main
+        id: head
+        env:
+          TESTED: ${{ github.event.workflow_run.head_sha }}
+        run: |
+          head=$(gh api "repos/$GITHUB_REPOSITORY/commits/main" --jq .sha)
+          if [ "$head" = "$TESTED" ]; then echo "tested=true" >> "$GITHUB_OUTPUT"; else echo "main a avancé : $head"; fi
 
       # Tient à jour une PR de release ; la fusionner crée le tag et la release.
       - uses: googleapis/release-please-action@v5
+        if: ${{ steps.head.outputs.tested == 'true' }}
         id: release
 
-      - name: Attacher le paquet à la release
+      - uses: actions/checkout@v7
+        if: ${{ steps.release.outputs.release_created }}
+        with:
+          ref: ${{ steps.release.outputs.tag_name }}
+      - uses: actions/setup-node@v7
+        if: ${{ steps.release.outputs.release_created }}
+        with:
+          node-version: 26
+          cache: npm
+      - name: Construire et attacher le paquet
         if: ${{ steps.release.outputs.release_created }}
         env:
-          GH_TOKEN: ${{ github.token }}
           TAG: ${{ steps.release.outputs.tag_name }}
-        run: gh release upload "$TAG" simulateur-statut-*.tgz
+        run: |
+          npm ci
+          npm pack
+          gh release upload "$TAG" simulateur-statut-*.tgz
