@@ -32,6 +32,8 @@ export type Reglages = Partial<{
   scenario: "tout" | "micro" | "perso" | "statut";
 }>;
 
+export type NomDeReglageLisible = "tjm" | "joursParAn" | "ageDArret";
+
 /** En panne : le moteur ne charge pas. Muet : il charge, mais ne répond pas encore. */
 export type EtatDuMoteur = "reel" | "en panne" | "muet";
 
@@ -62,7 +64,7 @@ export interface PiloteDuSimulateur {
   regle(reglages: Reglages): Promise<void>;
   revient(): Promise<void>;
   trouveDesReglagesIllisibles(): Promise<void>;
-  reglage(nom: "tjm" | "joursParAn"): Promise<number>;
+  reglage(nom: NomDeReglageLisible): Promise<number>;
   classement(): Promise<LigneDuClassement[]>;
   bilanDe(strategie: Strategie): Promise<VueDuBilan>;
   sourceDesCotisations(): Promise<"moteur officiel" | "taux de secours" | "chargement">;

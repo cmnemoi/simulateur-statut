@@ -34,6 +34,17 @@ scenario(
   SEULEMENT_INTERFACE,
 );
 
+/** @spec cotisations::preferent-le-moteur-officiel */
+scenario(
+  "si le moteur échoue sur un calcul, le classement revient aux taux de secours et le dit",
+  async (simulateur) => {
+    await simulateur.etantDonneLeMoteur("reel");
+    await simulateur.etantDonneUnFreelance({ tjm: 100, joursParAn: 20 });
+    await simulateur.alorsLesCotisationsViennentDe("taux de secours");
+  },
+  SEULEMENT_INTERFACE,
+);
+
 /** @spec pension::depend-des-trimestres */
 scenario("la pension démarre à 64 ans avec 172 trimestres, à 67 ans sinon", async (simulateur) => {
   await simulateur.etantDonneLeMoteur("reel");

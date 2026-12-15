@@ -82,9 +82,9 @@ export function mountSimulator(root){
   const chev='<svg class="chev" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg>';
   const tri=d=>`<svg width="8" height="8" viewBox="0 0 8 8" aria-hidden="true"><path d="${d>0?'M4 1l3.5 6h-7z':'M4 7L.5 1h7z'}" fill="currentColor"/></svg>`;
   function run(){
+   if(st.stop<=st.age)st.stop=st.age+1;
    try{localStorage.setItem('fire-sim-pub-v3',JSON.stringify(st))}catch(e){}
    sync();
-   if(st.stop<=st.age)st.stop=st.age+1;
    const lv=payLevels({...st,...(st.urssaf&&lastRates||{})}),cached=st.urssaf?urssafRates.get(lv):null;if(cached)lastRates=cached;else if(st.urssaf)askRates(lv);
    const sim=runSimulation(st,st.urssaf?lastRates:null);showTns(sim);
    const real=sim.real,H=sim.H,sc=sim.sc;st.N=sim.N;st.H=H;R=sim.res;
@@ -107,9 +107,9 @@ export function mountSimulator(root){
    prevRank={};shown.forEach((s,i)=>prevRank[s.k]=i);
    renderCmp();markSel();
   }
-  let lastRates=null,rateTimer=0,tnsState='';
-  function askRates(lv){clearTimeout(rateTimer);if(urssafRates.failed){tnsState='failed';return}tnsState='loading';
-   rateTimer=setTimeout(()=>urssafRates.request(lv).then(r=>{lastRates=r;tnsState='';run()},()=>{tnsState='failed';run()}),250)}
+  const failedLevels=new Set();let lastRates=null,rateTimer=0,tnsState='';
+  function askRates(lv){clearTimeout(rateTimer);if(urssafRates.failed||failedLevels.has(urssafRates.key(lv))){tnsState='failed';return}tnsState='loading';
+   rateTimer=setTimeout(()=>urssafRates.request(lv).then(r=>{lastRates=r;tnsState='';run()},()=>{failedLevels.add(urssafRates.key(lv));lastRates=null;run()}),250)}
   function showTns(sim){const el=$('tnsSrc');if(!el)return;const r=sim.rates;
    if(tnsState==='failed'){el.textContent='Le moteur de l\'URSSAF n\'a pas pu charger ici : le simulateur utilise des taux fixes proches de ceux du moteur.';return}
    if(r.source!=='urssaf'){el.textContent='Chargement du moteur de l\'URSSAF…';return}

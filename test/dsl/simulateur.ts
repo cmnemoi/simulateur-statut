@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import type {
   EtatDuMoteur,
   LigneDuClassement,
+  NomDeReglageLisible,
   PiloteDuSimulateur,
   Reglages,
   Strategie,
@@ -38,7 +39,7 @@ export class Simulateur {
     return this.#pilote.revient();
   }
 
-  async alorsLeReglageVaut(nom: "tjm" | "joursParAn", attendu: number): Promise<void> {
+  async alorsLeReglageVaut(nom: NomDeReglageLisible, attendu: number): Promise<void> {
     assert.equal(await this.#pilote.reglage(nom), attendu, nom);
   }
 

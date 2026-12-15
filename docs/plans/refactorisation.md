@@ -229,9 +229,8 @@ La refactorisation les conserve. Chacun aura un test rouge, puis un commit `fix:
 
 1. **Corrigé. Micro, nombre impair d'années.** Le bilan suit maintenant les années réellement travaillées.
 2. **Corrigé. Micro, année basse en déficit.** L'année pleine paie maintenant la différence avant d'investir.
-3. **Âge d'arrêt.** `run()` affiche et enregistre l'ancienne valeur avant de la corriger. Lu dans le code, pas reproduit.
-4. **Moteur URSSAF en erreur sur un calcul.** Avec 100 € × 20 jours, le moteur réel rend une erreur : reproduit hors navigateur.
-   D'après le code, l'interface redemande alors les taux sans fin et n'affiche jamais le message de secours.
+3. **Corrigé. Âge d'arrêt.** Il suit l'âge actuel avant l'affichage et l'enregistrement.
+4. **Corrigé. Moteur en erreur sur un calcul.** Le simulateur revient aux taux de secours et le dit.
 
 ## Risques
 

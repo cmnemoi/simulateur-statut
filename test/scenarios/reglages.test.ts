@@ -39,3 +39,16 @@ scenario(
   },
   SEULEMENT_INTERFACE,
 );
+
+/** @spec reglages::respectent-les-limites */
+scenario(
+  "un âge d'arrêt dépassé suit l'âge actuel, à l'écran comme à la visite suivante",
+  async (simulateur) => {
+    await simulateur.etantDonneUnFreelance({ ageDArret: 35 });
+    await simulateur.quandIlChange({ age: 40 });
+    await simulateur.alorsLeReglageVaut("ageDArret", 41);
+    await simulateur.quandIlRevientPlusTard();
+    await simulateur.alorsLeReglageVaut("ageDArret", 41);
+  },
+  SEULEMENT_INTERFACE,
+);

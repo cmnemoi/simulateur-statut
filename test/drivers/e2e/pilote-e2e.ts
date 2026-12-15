@@ -3,6 +3,7 @@ import type { BrowserContext, Locator, Page } from "playwright-core";
 import type {
   EtatDuMoteur,
   LigneDuClassement,
+  NomDeReglageLisible,
   PiloteDuSimulateur,
   Reglages,
   Strategie,
@@ -91,8 +92,14 @@ export class PiloteE2e implements PiloteDuSimulateur {
     );
   }
 
-  async reglage(nom: "tjm" | "joursParAn"): Promise<number> {
-    return nombre(await (await this.#ouverte()).locator(`#${CHAMPS[nom]}`).inputValue());
+  async reglage(nom: NomDeReglageLisible): Promise<number> {
+    return nombre(
+      await (
+        await this.#ouverte()
+      )
+        .locator(`#${nom === "ageDArret" ? LISTES[nom] : CHAMPS[nom]}`)
+        .inputValue(),
+    );
   }
 
   async classement(): Promise<LigneDuClassement[]> {
@@ -194,10 +201,9 @@ export class PiloteE2e implements PiloteDuSimulateur {
   async #calculee(): Promise<Page> {
     const page = await this.#ouverte();
     if (this.#moteur === "muet") return page;
-    const attendu = this.#moteur === "reel" ? "le moteur donne" : "taux fixes";
     const source = page.locator("#tnsSrc");
     await source
-      .filter({ hasText: attendu })
+      .filter({ hasText: /le moteur donne|taux fixes/ })
       .waitFor({ state: "attached", timeout: DELAI_DU_MOTEUR });
     if (this.#moteur === "reel") await this.#attendLaStabilite(source);
     return page;
