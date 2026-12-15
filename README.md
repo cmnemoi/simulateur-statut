@@ -23,28 +23,44 @@ vite: { optimizeDeps: { exclude: ['simulateur-statut'] } }
 npm ci
 npm run dev     # construit puis sert la page autonome sur http://localhost:4330
 npm test        # compare les règles au moteur officiel, puis teste la simulation
-npm run build   # extrait les règles, les teste, puis écrit dist/
+npm run check   # types, lint, format et code mort
+npm run build   # extrait les règles, vérifie et teste tout, puis écrit dist/
+npm run test:e2e        # les mêmes scénarios, dans Chrome, sur dist/ : lancer build avant
+npm run test:mutation   # Stryker sur src/core : lent, hors CI
+npm run references      # refige les résultats attendus, après un changement voulu
 ```
 
+Il faut Node 26, qui exécute le TypeScript sans compilation, et Chrome pour les tests de navigateur.
+
 `dist/` contient aussi `index.html`, une page autonome.
+
+### Où trouver quoi
+
+- `src/core/domain/` : les règles. Chaque stratégie, société, placement et impôt est un objet. Ce dossier n'importe rien d'autre.
+- `src/core/application/` : la session, les réglages et leurs limites, et le rapport que lisent l'écran et les exports.
+- `src/infrastructure/` : la loi, le worker de l'URSSAF, le stockage, les exports et le widget.
+- `test/scenarios/` : les scénarios métier, joués en mémoire et dans Chrome.
+- `docs/specs/` dit ce que le simulateur garantit, et `docs/glossaire.md` fixe les mots.
+
+Pour ajouter une stratégie : écrire sa classe dans `domain/strategies/`, l'inscrire dans `catalogue-de-strategies.ts`, puis la nommer dans `presentation-des-strategies.ts`. Sa couleur `--c-<clé>` est dans `styles.css`.
 
 ## D'où viennent les règles
 
 - **modele-social** (URSSAF, le moteur de mon-entreprise.urssaf.fr), version figée dans `package.json` :
   - dans le navigateur, le worker calcule les cotisations, le net imposable, les droits à la retraite et les cotisations TNS sur les dividendes d'EURL ;
-  - au build, `scripts/extract-law.mjs` en tire le barème de l'IR, la décote, l'IS, le PFU, les prélèvements sociaux, le PASS et les seuils de la micro, dans `src/generated/law.js`.
-- **`src/law-manual.js`** : les règles absentes du paquet (taxe PUMa, TME, quote-part mère-fille, plafond du PEA, réductions pour dons), chacune avec son texte et sa date de vérification.
+  - au build, `scripts/extract-law.ts` en tire le barème de l'IR, la décote, l'IS, le PFU, les prélèvements sociaux, le PASS et les seuils de la micro, dans `src/infrastructure/loi/loi-officielle.ts`.
+- **`src/infrastructure/loi/loi-manuelle.ts`** : les règles absentes du paquet (taxe PUMa, TME, quote-part mère-fille, plafond du PEA, réductions pour dons), chacune avec son texte et sa date de vérification.
 
-`scripts/check-law.mjs` recalcule l'IR, l'IS, le PFU et les prélèvements sociaux avec le moteur officiel et fait échouer le build au moindre écart.
+`scripts/check-law.ts` recalcule l'IR, l'IS, le PFU et les prélèvements sociaux avec le moteur officiel et fait échouer le build au moindre écart.
 
 ## Mettre à jour la loi
 
 1. `npm install --save-dev --save-exact modele-social@<nouvelle version>`
-2. Mettre à jour `src/law-manual.js` si un texte a changé, et sa date `verifiedOn`.
-3. Changer `DATE` dans `scripts/extract-law.mjs` pour une nouvelle année.
-4. Relire `src/widget/notes.html` : des montants y sont écrits en toutes lettres.
+2. Mettre à jour `src/infrastructure/loi/loi-manuelle.ts` si un texte a changé, et sa date `verifiedOn`.
+3. Changer `DATE` dans `scripts/extract-law.ts` pour une nouvelle année.
+4. Relire `src/infrastructure/widget/notes.html` : des montants y sont écrits en toutes lettres.
 5. `npm run build`
 
 ## Publier une version
 
-Les versions sont gérées par [release-please](https://github.com/googleapis/release-please) à partir des messages de commit : `fix:` et `feat:`, avec `!` pour une rupture de compatibilité. À chaque push sur `main`, il met à jour une PR de release. La fusionner crée le tag, le changelog et la release GitHub, avec le paquet `.tgz` attaché.
+Les versions sont gérées par [release-please](https://github.com/googleapis/release-please) à partir des messages de commit : `fix:` et `feat:`, avec `!` pour une rupture de compatibilité. Quand la CI de `main` réussit, il met à jour une PR de release. La fusionner crée le tag, le changelog et la release GitHub, avec le paquet `.tgz` attaché.

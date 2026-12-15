@@ -1,3 +1,4 @@
+// @spec loi::concorde-avec-le-moteur-officiel
 // Vérifie que le domaine donne les mêmes montants que le moteur officiel modele-social.
 // La construction échoue au moindre écart : si le paquet change de règle, on le voit avant de publier.
 import rules from "modele-social";

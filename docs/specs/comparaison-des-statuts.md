@@ -2,13 +2,10 @@
 
 Vocabulaire : `docs/glossaire.md`.
 
-Type : spec « design-first ». Le comportement existe déjà. Cette spec le fixe avant la refactorisation.
-
 ## Pourquoi
 
 Le simulateur aide un freelance à choisir un statut. Une erreur de calcul peut lui coûter cher.
-Aujourd'hui, `simulate()` contient les onze stratégies, l'impôt, la retraite et les libellés dans une seule fonction.
-Les 5 tests n'utilisent que les taux de secours. Aucun test ne couvre les taux URSSAF, utilisés en production.
+Cette spec dit ce que le simulateur garantit. Les tests et le code y renvoient avec `@spec`.
 
 ## Périmètre
 
@@ -124,5 +121,4 @@ Sauf mention contraire : réglages par défaut et taux de secours.
 ## Hors périmètre
 
 - Toute nouvelle stratégie, règle fiscale ou modification visuelle.
-- La correction des défauts listés dans `docs/plans/refactorisation.md`. Chacun aura sa spec de bug et son test rouge.
 - Une garantie d'exactitude pour les règles absentes du moteur officiel.
