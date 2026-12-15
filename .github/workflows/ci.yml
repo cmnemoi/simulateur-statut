@@ -6,6 +6,8 @@ on:
 
 permissions:
   contents: read
+  # Codecov fait confiance à ce workflow : aucun secret à garder.
+  id-token: write
 
 jobs:
   build:
@@ -20,5 +22,10 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - run: npm run test:coverage
+      - uses: codecov/codecov-action@v7
+        with:
+          files: coverage/lcov.info
+          use_oidc: true
       # Les mêmes scénarios que les tests unitaires, dans le Chrome du runner, sur le paquet construit.
       - run: npm run test:e2e

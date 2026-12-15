@@ -1,5 +1,7 @@
 # simulateur-statut
 
+[![Continuous Integration](https://github.com/cmnemoi/simulateur-statut/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/cmnemoi/simulateur-statut/actions/workflows/ci.yml) [![Continuous Delivery](https://github.com/cmnemoi/simulateur-statut/actions/workflows/release.yml/badge.svg?branch=main)](https://github.com/cmnemoi/simulateur-statut/actions/workflows/release.yml) [![Code coverage](https://codecov.io/gh/cmnemoi/simulateur-statut/graph/badge.svg)](https://codecov.io/gh/cmnemoi/simulateur-statut) [![Mutation score](https://img.shields.io/endpoint?style=flat&url=https%3A%2F%2Fbadge-api.stryker-mutator.io%2Fgithub.com%2Fcmnemoi%2Fsimulateur-statut%2Fmain)](https://dashboard.stryker-mutator.io/reports/github.com/cmnemoi/simulateur-statut/main)
+
 Micro, EURL ou SASU : combien il te reste à la fin. Un Web Component, `<simulateur-statut>`, utilisé sur [cmnemoi.com](https://cmnemoi.com).
 
 ## Utiliser

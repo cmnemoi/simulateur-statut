@@ -19,5 +19,5 @@
   "concurrency": 4,
   "tempDirName": ".cache/stryker-tmp",
   "tsconfigFile": "aucun",
-  "ignorePatterns": [".cache", "dist"]
+  "ignorePatterns": [".cache", "coverage", "dist"]
 }
