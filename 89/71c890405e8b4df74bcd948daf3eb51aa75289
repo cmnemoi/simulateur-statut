@@ -1,0 +1,21 @@
+src/infrastructure/exports/export-pdf.ts
+  s_8d37a132c2be43::t_e4780749c82384 345
+src/infrastructure/widget/gabarit.html
+  s_8d37a132c2be43::t_31e96b14410804 3
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "8971c890405e8b4df74bcd948daf3eb51aa75289",
+  "prompts": {},
+  "sessions": {
+    "s_8d37a132c2be43": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37731dc3-4dc0-4298-89c7-bd5da025ab8d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Charles-Meldhine Madi Mnemoi <icdk5b4zf@relay.firefox.com>"
+    }
+  }
+}
