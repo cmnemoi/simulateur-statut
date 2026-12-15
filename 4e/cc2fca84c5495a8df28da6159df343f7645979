@@ -1,0 +1,251 @@
+src/infrastructure/moteur-urssaf/urssaf-worker.ts
+  s_8d37a132c2be43::t_e00c3eeaaf9ddb 3-14
+  s_8d37a132c2be43::t_ab3b1280494e45 1-2
+test/references/figer.ts
+  s_8d37a132c2be43::t_1b29a4ebd2e341 3-6,11,15,17-20,25,32-33
+test/support/simulateur-de-test.ts
+  s_8d37a132c2be43::t_e00c3eeaaf9ddb 1-9
+src/core/domain/reglages.ts
+  s_8d37a132c2be43::t_27064f5bf7a250 1-35
+src/infrastructure/moteur-urssaf/moteur-dans-un-worker.ts
+  s_8d37a132c2be43::t_e00c3eeaaf9ddb 1-5,10-22,33-49,52-54,56-58
+  s_8d37a132c2be43::t_1b29a4ebd2e341 6-9,23-32,50-51,55
+src/infrastructure/exports/feuille.ts
+  s_8d37a132c2be43::t_3618e3c71d5279 1-12,14-35,42-75,77-96,98-99
+  s_8d37a132c2be43::t_1b29a4ebd2e341 36-41
+  s_8d37a132c2be43::t_061f0cd4cde1fb 13
+  s_8d37a132c2be43::t_7f04740cfaaeff 76,97
+src/core/domain/strategies/societe-en-dividendes.ts
+  s_8d37a132c2be43::t_e499f9286b1851 1-94
+src/core/domain/societes/societe-d-exploitation.ts
+  s_8d37a132c2be43::t_e499f9286b1851 1-73
+src/core/domain/social/cotisations.ts
+  s_8d37a132c2be43::t_bfa3746194310b 1-59,64-69,73-89,92-96
+  s_8d37a132c2be43::t_1b29a4ebd2e341 60-63,70-72,90-91
+src/core/domain/strategies/societe-qui-place.ts
+  s_8d37a132c2be43::t_e499f9286b1851 1-83
+src/core/domain/strategies/tout-en-remuneration.ts
+  s_8d37a132c2be43::t_e499f9286b1851 1-41,46-121
+  s_8d37a132c2be43::t_1b29a4ebd2e341 42-45
+test/support/moteur-reel.ts
+  s_8d37a132c2be43::t_ab3b1280494e45 5,8-9
+  s_8d37a132c2be43::t_1b29a4ebd2e341 1-3,6-7,10
+src/core/domain/valeurs/rendement-reel.ts
+  s_8d37a132c2be43::t_bfa3746194310b 1-22
+src/core/application/presentation-des-strategies.ts
+  s_8d37a132c2be43::t_27064f5bf7a250 1-16,30-33,36-88,93-101
+  s_8d37a132c2be43::t_1b29a4ebd2e341 17-29,34-35,89-92
+src/core/domain/societes/holding.ts
+  s_8d37a132c2be43::t_e499f9286b1851 1-58
+src/core/application/comparaison.ts
+  s_8d37a132c2be43::t_86ba52d7b9feac 1-58
+src/infrastructure/widget/tableau-de-classement.ts
+  s_8d37a132c2be43::t_86ba52d7b9feac 1-15,17-43,45-49,51-54,57-61,65-104,106-120
+  s_8d37a132c2be43::t_1b29a4ebd2e341 16,44,50,55-56,62-64,105
+src/core/domain/valeurs/horizon.ts
+  s_8d37a132c2be43::t_1b29a4ebd2e341 8-16
+  s_8d37a132c2be43::t_bfa3746194310b 1-7,17-39
+src/core/application/memoire-des-reglages.ts
+  s_8d37a132c2be43::t_11e345b2bd85ae 1-7
+src/core/application/lignes-de-detail.ts
+  s_8d37a132c2be43::t_11e345b2bd85ae 1-199
+src/infrastructure/widget/dom.ts
+  s_8d37a132c2be43::t_86ba52d7b9feac 1-47
+src/infrastructure/widget/tableau-comparatif.ts
+  s_8d37a132c2be43::t_86ba52d7b9feac 1-230
+src/core/domain/valeurs/unite-monetaire.ts
+  s_8d37a132c2be43::t_bfa3746194310b 1-42
+src/core/application/moteur-officiel.ts
+  s_8d37a132c2be43::t_11e345b2bd85ae 1-5,7-8
+  s_8d37a132c2be43::t_e00c3eeaaf9ddb 6,9-11
+src/index.ts
+  s_8d37a132c2be43::t_86ba52d7b9feac 1-49
+scripts/check-law.ts
+  s_8d37a132c2be43::t_7f04740cfaaeff 1-99
+src/core/application/session-de-simulation.ts
+  s_8d37a132c2be43::t_11e345b2bd85ae 1-5,7-37,39-91,93-108,111-122
+  s_8d37a132c2be43::t_e00c3eeaaf9ddb 6,38,92,109-110
+scripts/extract-law.ts
+  s_8d37a132c2be43::t_7f04740cfaaeff 1,3,5,9-10,24,33,112-113,115,119-120,129,136,140,147-150,157
+  s_8d37a132c2be43::t_061f0cd4cde1fb 51,59,63-69,85,95
+  s_8d37a132c2be43::t_128d45610ad753 2,4,6-8,11-23,25-32,34-50,52-58,60-62,70-84,86-94,96-111,114,116-118,121-128,130-135,137-139,141-146,151-156,158
+src/core/application/reglages-publies.ts
+  s_8d37a132c2be43::t_27064f5bf7a250 1-58
+src/core/domain/strategies/micro.ts
+  s_8d37a132c2be43::t_e499f9286b1851 1-66,70-95,101-104
+  s_8d37a132c2be43::t_1b29a4ebd2e341 67-69,96-100
+src/infrastructure/exports/telechargement.ts
+  s_8d37a132c2be43::t_7f04740cfaaeff 12-16,24
+  s_8d37a132c2be43::t_3618e3c71d5279 1-11,17-23,25-36
+test/references/proprietes.test.ts
+  s_8d37a132c2be43::t_1b29a4ebd2e341 1-35
+knip.json
+  s_8d37a132c2be43::t_7f04740cfaaeff 3-9
+src/core/application/catalogue-des-reglages.ts
+  s_8d37a132c2be43::t_7f04740cfaaeff 2,273,276,279,297-302
+  s_8d37a132c2be43::t_1b29a4ebd2e341 45-108,118-127,129-252,256-259,261-264
+  s_8d37a132c2be43::t_27064f5bf7a250 1,3-44,109-110,112-117,128,253-255,260,265-272,277-278,280-296,303
+  s_8d37a132c2be43::t_061f0cd4cde1fb 111
+  s_8d37a132c2be43::t_de191d9900e0bf 274-275
+src/infrastructure/moteur-urssaf/calcul-des-taux.ts
+  s_8d37a132c2be43::t_ab3b1280494e45 1-167
+src/core/domain/contexte.ts
+  s_8d37a132c2be43::t_27064f5bf7a250 1-105
+test/scenarios/cotisations.test.ts
+  s_8d37a132c2be43::t_1b29a4ebd2e341 21-26
+src/core/domain/placements/contrat-de-capitalisation.ts
+  s_8d37a132c2be43::t_e499f9286b1851 1-77
+.oxlintrc.json
+  s_8d37a132c2be43::t_7f04740cfaaeff 12,20,32-33,46-51,65,78,94,108-115,117-120
+  s_8d37a132c2be43::t_061f0cd4cde1fb 66-67,116
+src/core/domain/placements/capital-deja-investi.ts
+  s_8d37a132c2be43::t_e499f9286b1851 1-30,34-36
+  s_8d37a132c2be43::t_1b29a4ebd2e341 31-33
+src/infrastructure/widget/fichiers-texte.d.ts
+  s_8d37a132c2be43::t_86ba52d7b9feac 1-9
+src/infrastructure/widget/resume.ts
+  s_8d37a132c2be43::t_86ba52d7b9feac 1-58,60-68
+  s_8d37a132c2be43::t_1b29a4ebd2e341 59
+package.json
+  s_8d37a132c2be43::t_7f04740cfaaeff 19-21,24
+src/infrastructure/memoire-du-navigateur.ts
+  s_8d37a132c2be43::t_e00c3eeaaf9ddb 1-24
+src/core/domain/freelance.ts
+  s_8d37a132c2be43::t_1b29a4ebd2e341 55-59
+  s_8d37a132c2be43::t_e499f9286b1851 1-54,60-104
+test/dsl/scenario.ts
+  s_8d37a132c2be43::t_1b29a4ebd2e341 19,21
+src/core/domain/activite.ts
+  s_8d37a132c2be43::t_e499f9286b1851 1-41
+src/core/application/reperes.ts
+  s_8d37a132c2be43::t_11e345b2bd85ae 1-52
+src/infrastructure/loi/loi-manuelle.ts
+  s_8d37a132c2be43::t_1b29a4ebd2e341 1-62
+test/drivers/unit/pilote-unit.ts
+  s_8d37a132c2be43::t_1b29a4ebd2e341 1-14,19,26-27,29,31-34,36-46,48-52,55-67,69,71-72,79,81-94,98-102,107,109-114,116,119,123-124,128,130-133,139,142-143,146-158,161-162,165-174
+src/core/domain/placements/cto-de-societe.ts
+  s_8d37a132c2be43::t_e499f9286b1851 1-50
+src/core/domain/placements/compte.ts
+  s_8d37a132c2be43::t_e499f9286b1851 1-28
+src/core/domain/fiscalite/imposition-du-capital.ts
+  s_8d37a132c2be43::t_bfa3746194310b 1-21,26-79
+  s_8d37a132c2be43::t_11e345b2bd85ae 22-25
+src/core/domain/simulation.ts
+  s_8d37a132c2be43::t_1b29a4ebd2e341 61
+  s_8d37a132c2be43::t_27064f5bf7a250 1-60,62-80
+src/infrastructure/exports/export-pdf.ts
+  s_8d37a132c2be43::t_3618e3c71d5279 1-210,216-351
+  s_8d37a132c2be43::t_1b29a4ebd2e341 211-215
+src/core/domain/valeurs/montant.ts
+  s_8d37a132c2be43::t_bfa3746194310b 1-61
+src/core/domain/societes/porteur-de-titres.ts
+  s_8d37a132c2be43::t_e499f9286b1851 1-11
+src/core/application/rapport.ts
+  s_8d37a132c2be43::t_11e345b2bd85ae 1-122
+src/infrastructure/widget/panneau-d-export.ts
+  s_8d37a132c2be43::t_86ba52d7b9feac 1-53
+src/core/domain/fiscalite/sortie.ts
+  s_8d37a132c2be43::t_1b29a4ebd2e341 23-25,70-72,80-84,89-91
+  s_8d37a132c2be43::t_bfa3746194310b 1-22,26-69,73-79,85-88,92-103
+src/core/domain/placements/placement.ts
+  s_8d37a132c2be43::t_e499f9286b1851 1-7
+src/core/domain/strategies/catalogue-de-strategies.ts
+  s_8d37a132c2be43::t_1b29a4ebd2e341 83-87
+  s_8d37a132c2be43::t_27064f5bf7a250 1-82,88-216
+src/infrastructure/widget/formulaire-de-reglages.ts
+  s_8d37a132c2be43::t_86ba52d7b9feac 1-8,10-24,27-91,93-136,138,140,145-147
+  s_8d37a132c2be43::t_7f04740cfaaeff 9,25-26
+  s_8d37a132c2be43::t_1b29a4ebd2e341 92,137,139,141-144
+test/references/references.test.ts
+  s_8d37a132c2be43::t_e00c3eeaaf9ddb 4
+  s_8d37a132c2be43::t_1b29a4ebd2e341 14-18
+src/core/domain/fiscalite/dons.ts
+  s_8d37a132c2be43::t_1b29a4ebd2e341 6-15,45-49
+  s_8d37a132c2be43::t_bfa3746194310b 1-5,16-44,50-80
+src/core/application/simulateur.ts
+  s_8d37a132c2be43::t_11e345b2bd85ae 1-11,21,35-137,139-141,143-203
+  s_8d37a132c2be43::t_7f04740cfaaeff 20,138,142
+  s_8d37a132c2be43::t_1b29a4ebd2e341 12-19,22-34
+src/infrastructure/widget/liens-vers-les-notes.ts
+  s_8d37a132c2be43::t_86ba52d7b9feac 1-14
+src/core/domain/trajectoire.ts
+  s_8d37a132c2be43::t_27064f5bf7a250 1-63,66-143
+  s_8d37a132c2be43::t_1b29a4ebd2e341 64-65
+src/core/domain/strategies/micro-et-portage.ts
+  s_8d37a132c2be43::t_e499f9286b1851 1-69,75-88
+  s_8d37a132c2be43::t_1b29a4ebd2e341 70-74
+src/infrastructure/exports/graphique-du-pdf.ts
+  s_8d37a132c2be43::t_1b29a4ebd2e341 80,119
+  s_8d37a132c2be43::t_3618e3c71d5279 1-79,81-118,120-148
+src/core/domain/fiscalite/loi.ts
+  s_8d37a132c2be43::t_bfa3746194310b 1-28
+src/core/domain/bilan-annuel.ts
+  s_8d37a132c2be43::t_e499f9286b1851 1-113
+src/core/domain/strategies/strategie.ts
+  s_8d37a132c2be43::t_e499f9286b1851 1-38
+src/infrastructure/loi/loi-officielle.ts
+  s_8d37a132c2be43::t_1b29a4ebd2e341 7-25
+  s_8d37a132c2be43::t_e00c3eeaaf9ddb 3-4,27,34-104
+  s_8d37a132c2be43::t_9912862d35e67e 1-2,5-6,26,28-33
+src/core/domain/valeurs/inflation.ts
+  s_8d37a132c2be43::t_bfa3746194310b 1-26
+test/scenarios/reglages.test.ts
+  s_8d37a132c2be43::t_1b29a4ebd2e341 4-9,12-17,20-24
+tsconfig.json
+  s_8d37a132c2be43::t_7f04740cfaaeff 20-21
+  s_8d37a132c2be43::t_1b29a4ebd2e341 6
+src/core/domain/fiscalite/taxe-puma.ts
+  s_8d37a132c2be43::t_bfa3746194310b 1-15
+test/references/references.json
+  s_8d37a132c2be43::t_e00c3eeaaf9ddb 2-51
+src/core/domain/placements/portefeuille-personnel.ts
+  s_8d37a132c2be43::t_e499f9286b1851 1-64
+src/infrastructure/formats.ts
+  s_8d37a132c2be43::t_3618e3c71d5279 1-65
+src/core/domain/fiscalite/impot-sur-le-revenu.ts
+  s_8d37a132c2be43::t_1b29a4ebd2e341 22-24
+  s_8d37a132c2be43::t_bfa3746194310b 1-21,25-38
+src/core/domain/social/pension.ts
+  s_8d37a132c2be43::t_bfa3746194310b 1-26,36-102
+  s_8d37a132c2be43::t_1b29a4ebd2e341 27-35
+src/core/domain/bureau-a-domicile.ts
+  s_8d37a132c2be43::t_e499f9286b1851 1-16,22-47
+  s_8d37a132c2be43::t_1b29a4ebd2e341 17-21
+src/infrastructure/moteur-urssaf/messages.ts
+  s_8d37a132c2be43::t_e00c3eeaaf9ddb 1-11
+test/references/rapport.ts
+  s_8d37a132c2be43::t_1b29a4ebd2e341 7-10
+  s_8d37a132c2be43::t_e00c3eeaaf9ddb 1-5,11,18-42
+src/core/domain/social/taux-de-cotisations.ts
+  s_8d37a132c2be43::t_bfa3746194310b 1-55
+src/core/application/entrees.ts
+  s_8d37a132c2be43::t_7f04740cfaaeff 1-7
+scripts/build.ts
+  s_8d37a132c2be43::t_7f04740cfaaeff 3-5,7-8,11-22,24-44
+src/infrastructure/exports/annexe.ts
+  s_8d37a132c2be43::t_3618e3c71d5279 1-53
+src/infrastructure/loi/loi-en-vigueur.ts
+  s_8d37a132c2be43::t_e00c3eeaaf9ddb 1-73
+src/core/domain/fiscalite/impot-sur-les-societes.ts
+  s_8d37a132c2be43::t_bfa3746194310b 1-21
+.oxfmtrc.json
+  s_8d37a132c2be43::t_b17f6342963dc3 10-11
+src/infrastructure/loi/format-de-la-loi.ts
+  s_8d37a132c2be43::t_8dd682e29eee37 1-20
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.8",
+  "base_commit_sha": "4ecc2fca84c5495a8df28da6159df343f7645979",
+  "prompts": {},
+  "sessions": {
+    "s_8d37a132c2be43": {
+      "agent_id": {
+        "tool": "claude",
+        "id": "37731dc3-4dc0-4298-89c7-bd5da025ab8d",
+        "model": "claude-opus-5-5"
+      },
+      "human_author": "Charles-Meldhine Madi Mnemoi <icdk5b4zf@relay.firefox.com>"
+    }
+  }
+}
