@@ -26,13 +26,15 @@ npm test        # compare les règles au moteur officiel, puis teste la simulati
 npm run check   # types, lint, format et code mort
 npm run build   # extrait les règles, vérifie et teste tout, puis écrit dist/
 npm run test:e2e        # les mêmes scénarios, dans Chrome, sur dist/ : lancer build avant
-npm run test:mutation   # Stryker sur src/core : lent, hors CI
+npm run test:mutation -- --force --mutate src/core/domain/activite.ts   # Stryker, ciblé ; sans cible, environ 15 min
 npm run references      # refige les résultats attendus, après un changement voulu
 ```
 
 Il faut Node 26, qui exécute le TypeScript sans compilation, et Chrome pour les tests de navigateur.
 
 `dist/` contient aussi `index.html`, une page autonome.
+
+Stryker garde ses résultats dans `.cache/`. Après l'ajout d'un test, il peut réutiliser un ancien verdict : `--force` recalcule la cible.
 
 ### Où trouver quoi
 

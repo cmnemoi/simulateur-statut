@@ -20,12 +20,15 @@
     "test": "node scripts/check-law.ts && npm run test:unit",
     "test:unit": "DRIVERS=unit node --test --test-timeout=60000 \"test/**/*.test.ts\"",
     "test:e2e": "DRIVERS=e2e node --test --test-timeout=60000 --test-isolation=none \"test/scenarios/*.test.ts\"",
+    "test:mutation": "DRIVERS=unit stryker run",
     "references": "node test/references/figer.ts",
     "build": "npm run law && npm run check && npm test && node scripts/build.ts",
     "dev": "npm run build && python3 -m http.server 4330 --directory dist",
     "prepack": "npm run build"
   },
   "devDependencies": {
+    "@stryker-mutator/core": "10.1.1",
+    "@stryker-mutator/tap-runner": "10.1.1",
     "@types/node": "26.6.11",
     "esbuild": "0.24.2",
     "jspdf": "4.2.1",

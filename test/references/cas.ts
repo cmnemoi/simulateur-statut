@@ -6,6 +6,8 @@ export const CAS: Record<string, Record<string, unknown>> = {
   "petit chiffre d'affaires": { tjm: 250, jours: 180, salaire: 1500 },
   "grand chiffre d'affaires": { tjm: 1200, jours: 220, salaire: 6000 },
   "micro déficitaire une année sur deux": { salaire: 4000 },
+  "micro déficitaire une année sur deux, nombre impair d'années": { salaire: 4000, age: 29 },
+  "micro sous le plafond, pension comptée": { tjm: 350, countPension: true },
   "toutes les stratégies en déficit": { salaire: 20000 },
   "nombre impair d'années": { age: 29 },
   "une seule année de travail": { age: 60, stop: 61 },
