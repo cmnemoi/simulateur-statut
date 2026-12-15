@@ -1,5 +1,14 @@
 # Changelog
 
+## [0.1.1](https://github.com/cmnemoi/simulateur-statut/compare/v0.1.0...v0.1.1) (2026-12-15)
+
+
+### Bug Fixes
+
+* la micro met de côté de quoi vivre pendant son année basse ([a540afb](https://github.com/cmnemoi/simulateur-statut/commit/a540afbb1067fd4d5be82d414d36895c7519d00b))
+* ne plus cacher une perte derrière un gain ([7f913b3](https://github.com/cmnemoi/simulateur-statut/commit/7f913b37a933bc5535b964e30536da75978a2ff3))
+* suivre l'âge actuel et revenir aux taux de secours si le moteur échoue ([c4d5c93](https://github.com/cmnemoi/simulateur-statut/commit/c4d5c930337b127124a4074f8f963fd0cd8b9350))
+
 ## 0.1.0 (2026-12-15)
 
 
