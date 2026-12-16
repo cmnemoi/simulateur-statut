@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.2](https://github.com/cmnemoi/simulateur-statut/compare/v0.2.1...v0.2.2) (2026-12-16)
+
+
+### Bug Fixes
+
+* comparer actions et immobilier locatif après frais dans les objections fréquentes ([c51190e](https://github.com/cmnemoi/simulateur-statut/commit/c51190e7553ce99308a82ed5333faeb365bedce3))
+
 ## [0.2.1](https://github.com/cmnemoi/simulateur-statut/compare/v0.2.0...v0.2.1) (2026-12-15)
 
 
