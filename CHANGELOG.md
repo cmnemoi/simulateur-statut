@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.3](https://github.com/cmnemoi/simulateur-statut/compare/v0.2.2...v0.2.3) (2026-12-16)
+
+
+### Bug Fixes
+
+* préciser les avantages complémentaires du crédit immobilier et des actions en ETF ([f182700](https://github.com/cmnemoi/simulateur-statut/commit/f1827008ff55a2ecef8ac57637baeffa0326d24d))
+
 ## [0.2.2](https://github.com/cmnemoi/simulateur-statut/compare/v0.2.1...v0.2.2) (2026-12-16)
 
 
