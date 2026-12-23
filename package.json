@@ -28,18 +28,18 @@
     "prepack": "npm run build"
   },
   "devDependencies": {
-    "@stryker-mutator/core": "10.1.1",
-    "@stryker-mutator/tap-runner": "10.1.1",
-    "@types/node": "26.6.11",
-    "esbuild": "0.24.2",
+    "@stryker-mutator/core": "10.2.0",
+    "@stryker-mutator/tap-runner": "10.2.0",
+    "@types/node": "26.6.12",
+    "esbuild": "0.28.2",
     "jspdf": "4.2.1",
-    "knip": "6.53.0",
+    "knip": "6.57.0",
     "modele-social": "11.1.0",
-    "oxfmt": "0.82.0",
-    "oxlint": "1.97.0",
-    "oxlint-tsgolint": "7.0.2009",
-    "playwright-core": "1.65.2",
+    "oxfmt": "0.83.0",
+    "oxlint": "1.98.0",
+    "oxlint-tsgolint": "7.1.2000",
+    "playwright-core": "1.66.1",
     "publicodes": "1.10.4",
-    "typescript": "7.0.2"
+    "typescript": "7.1.2"
   }
 }
